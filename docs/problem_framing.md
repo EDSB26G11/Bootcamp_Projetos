@@ -1,7 +1,7 @@
 # Framing da decisão e critérios de sucesso
 
-Este documento responde às tarefas T0.5 (framing da decisão) e T0.6
-(critérios de sucesso a 3 níveis). Começa na decisão que o modelo apoia
+Este documento define a decisão que o modelo apoia e os critérios de sucesso
+a 3 níveis. Começa na decisão que o modelo apoia
 (aula W1, "Start from the decision"; aula W8, "Start from the decision the
 page supports, not from a model metric") e só depois chega às métricas.
 
@@ -58,15 +58,15 @@ Cada nível tem uma medida, uma meta (o PL, no vocabulário do IBCS da W8),
 o valor atual e como se confirma. Os valores atuais são das previsões
 out-of-fold do treino (5 folds por doente) com o modelo v1
 (HistGradientBoosting), **só nas altas elegíveis** (D21). A meta só se
-confirma uma vez, no teste, na avaliação final (T3.6).
+confirma uma vez, no teste, na avaliação final.
 
 **Estado: aceite (D20, 28/11).** As metas são para a capacidade de 30% (D26) e foram fixadas **antes** de
 abrir o teste, para não se escolher a meta depois de ver o resultado.
 
 | Nível | Medida | Meta (PL) | Atual (OOF, capacidade 30%) | Como se confirma |
 |---|---|---|---|---|
-| **Modelo: prioridade** (2.ª parte da pergunta) | PR-AUC; recall e precisão nos 30% de maior risco | Bater a ordenação por `number_inpatient` à mesma capacidade, em PR-AUC e em recall@30% | PR-AUC 0,202 (ordenação por `number_inpatient`: 0,169; ao acaso: 0,096). Recall@30% 52,2% (49,6%; ao acaso 30%): +2,6 pp ± 1,8 entre folds, melhor em 4 de 5. Sensibilidade: recall@20% 40,1% (37,6%), recall@10% 25,0% (24,0%) | Teste, uma vez (T3.6) |
-| **Modelo: risco** (1.ª parte da pergunta) | Risco previsto contra readmissões observadas, por decis; Brier | Em cada decil, previsto e observado a menos de 2 pp; Brier abaixo do de prever sempre a taxa base | Previsto e observado a menos de 1 pp em todos os decis (maior diferença: 0,6 pp em todas as altas, 0,8 pp nas elegíveis). Brier nas elegíveis 0,083 (prever sempre a taxa base: 0,086). `reports/calibration_v1.csv` | Teste, uma vez (T3.6) |
+| **Modelo: prioridade** (2.ª parte da pergunta) | PR-AUC; recall e precisão nos 30% de maior risco | Bater a ordenação por `number_inpatient` à mesma capacidade, em PR-AUC e em recall@30% | PR-AUC 0,202 (ordenação por `number_inpatient`: 0,169; ao acaso: 0,096). Recall@30% 52,2% (49,6%; ao acaso 30%): +2,6 pp ± 1,8 entre folds, melhor em 4 de 5. Sensibilidade: recall@20% 40,1% (37,6%), recall@10% 25,0% (24,0%) | Teste, uma vez |
+| **Modelo: risco** (1.ª parte da pergunta) | Risco previsto contra readmissões observadas, por decis; Brier | Em cada decil, previsto e observado a menos de 2 pp; Brier abaixo do de prever sempre a taxa base | Previsto e observado a menos de 1 pp em todos os decis (maior diferença: 0,6 pp em todas as altas, 0,8 pp nas elegíveis). Brier nas elegíveis 0,083 (prever sempre a taxa base: 0,086). `reports/calibration_v1.csv` | Teste, uma vez |
 | **Operacional** | Fração de altas elegíveis com follow-up pelo corte, face à capacidade | O corte gravado (`threshold_k30` em `config.json`) sinaliza 30% ± 1 pp das altas elegíveis do teste | Nas OOF, 30,0% por construção | Teste, uma vez (B6 no `04_tuning_selection`) |
 | **Negócio** | Readmissões em menos de 30 dias encontradas por cada 1 000 altas elegíveis | Mais do que a ordenação por `number_inpatient` à mesma capacidade | 50 por 1 000 altas elegíveis (47 com `number_inpatient`, 29 ao acaso): 2 615 contra 2 487 readmissões encontradas em 15 731 follow-ups | Teste, uma vez; no deck, o diapositivo "modelo contra a regra" |
 

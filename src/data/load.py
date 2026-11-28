@@ -1,5 +1,5 @@
 """
-Leitura e validação do diabetic_data.csv (T1.1).
+Leitura e validação do diabetic_data.csv.
 """
 
 import pandas as pd

@@ -21,11 +21,11 @@ Os dados originais em `data/raw/` não podem ser usados diretamente:
 
 ## O que o script faz
 
-O código está dividido em módulos: `src/data/mappings.py` (T1.2: parser e
-descodificação dos IDs), `src/data/load.py` (T1.1: leitura e validação),
+O código está dividido em módulos: `src/data/mappings.py` (parser e
+descodificação dos IDs), `src/data/load.py` (leitura e validação),
 `src/data/cleaning.py` (D3, D4: `race` por doente e códigos ICD-9),
-`src/data/population.py` (T1.4/T1.5: população elegível e target),
-`src/data/split.py` (T1.7: split por doente) e
+`src/data/population.py` (população do projeto e target),
+`src/data/split.py` (split por doente, D13) e
 `src/data_preparation.py` (só orquestra: carregar → validar → excluir
 impossíveis → limpar → descodificar → agrupar desconhecidos → excluir óbitos
 e `gender` inválido → target → gravar → split por doente).
@@ -116,7 +116,7 @@ Grava `data/splits/splits.csv` com uma linha por encontro: `encounter_id`,
 teste). Usa `StratifiedGroupKFold` por `patient_nbr`, estratificado pelo
 `target`, com seed 42: 20% dos doentes para teste e 5 folds de CV no treino.
 Nenhum doente aparece em duas partes e todas ficam com 11,34% de positivos.
-O teste só se usa uma vez, na avaliação final (T3.6). Decisão D13.
+O teste só se usa uma vez, na avaliação final. Decisão D13.
 
 O ficheiro é versionado no git, para toda a equipa usar exatamente o mesmo
 split mesmo que a versão do scikit-learn mude.

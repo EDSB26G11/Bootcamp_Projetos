@@ -37,7 +37,7 @@ para `models/v1/README.md`.
   impossíveis e 3 com `gender` Unknown/Invalid. Ficam 100 052 encontros de 70 412 doentes.
 - **Target (D6):** 1 se `readmitted == "<30"`; 0 se `>30` ou `NO`. Positivos: 11,34%.
 - **Split (D13):** por doente (`StratifiedGroupKFold`, seed 42): teste com 20% dos doentes (20 011 encontros),
-  fechado até à T3.6; treino com 80 041 encontros e 5 folds de validação cruzada. O mesmo doente nunca está
+  usado uma única vez, a 28/11; treino com 80 041 encontros e 5 folds de validação cruzada. O mesmo doente nunca está
   no treino e na validação.
 
 ## Modelo

@@ -1,5 +1,5 @@
 """
-Verificações de consistência do diabetic_data (T1.3, camada de qualidade).
+Verificações de consistência do diabetic_data (camada de qualidade).
 
 Cada regra é uma função df -> Series booleana alinhada com o índice de df
 (True = o encontro viola a regra). As regras só identificam; não removem nem

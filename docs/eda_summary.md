@@ -1,6 +1,6 @@
-# EDA — resumo (T1.3)
+# EDA: resumo
 
-Resumo dos achados de `notebooks/01_eda.ipynb`. A EDA só quantifica; as decisões são tomadas nas tarefas indicadas e registadas em `docs/decisions.md`.
+Resumo dos achados de `notebooks/01_eda.ipynb`. A EDA só quantifica; as decisões estão em `docs/decisions.md` (coluna "Decisão" abaixo).
 
 ## Números-base
 
@@ -12,8 +12,8 @@ Resumo dos achados de `notebooks/01_eda.ipynb`. A EDA só quantifica; as decisõ
 
 ## Achados principais
 
-1. **Desequilíbrio forte.** Prever sempre "não" dá 88,8% de accuracy. Usar PR-AUC e recall@k (T3.2).
-2. **Fuga de informação pelo nº de encontros.** A taxa de <30 é 4,0% em doentes com 1 encontro e 23,2% com 3 ou mais, porque a própria readmissão cria um novo encontro no dataset. Essa contagem **não pode ser feature** (D12) e o split tem de ser agrupado por doente (T1.7).
+1. **Desequilíbrio forte.** Prever sempre "não" dá 88,8% de accuracy. Usar PR-AUC e recall@k.
+2. **Fuga de informação pelo nº de encontros.** A taxa de <30 é 4,0% em doentes com 1 encontro e 23,2% com 3 ou mais, porque a própria readmissão cria um novo encontro no dataset. Essa contagem **não pode ser feature** (D12) e o split tem de ser agrupado por doente.
 3. **`number_inpatient` é o preditor mais forte**: 8,4% sem internamentos prévios até 39,8% com 6 ou mais. `number_emergency` duplica a média nos positivos.
 4. **Destino da alta diferencia muito**: casa 9,3%, SNF 14,7%, reabilitação 27,7%; óbitos 0%.
 5. **"None" em `A1Cresult`/`max_glu_serum` é "não medido", não missing**, e tem sinal (A1C não medido 11,4% vs medido 9,9%). Manter como categoria.
@@ -23,18 +23,18 @@ Resumo dos achados de `notebooks/01_eda.ipynb`. A EDA só quantifica; as decisõ
 
 ## Variáveis candidatas a descartar
 
-Decididas em D15 (T1.9): saem `weight`, `examide`, `citoglipton`, os 13 medicamentos quase constantes, `change`, `diabetesMed` e os `*_id` (ficam as `_desc`). `payer_code` e `max_glu_serum` ficam para testar no modelo.
+Decididas em D15: saem `weight`, `examide`, `citoglipton`, os 13 medicamentos quase constantes, `change`, `diabetesMed` e os `*_id` (ficam as `_desc`). `payer_code` e `max_glu_serum` foram testados na ablação e ficam (D18).
 
-| Variável | Evidência | Proposta | Tarefa |
+| Variável | Evidência | Proposta | Decisão |
 |---|---|---|---|
-| `weight` | 96,9% missing; taxa igual com e sem valor (11,2% vs 11,2%) | Descartar | T1.9 |
-| `examide`, `citoglipton` | Constantes | Descartar | T1.9 |
-| 13 medicamentos com ≥99,3% `No` (`nateglinide`, `chlorpropamide`, `acetohexamide`, `tolbutamide`, `acarbose`, `miglitol`, `troglitazone`, `tolazamide`, `glyburide-metformin`, `glipizide-metformin`, `glimepiride-pioglitazone`, `metformin-rosiglitazone`, `metformin-pioglitazone`) | Quase sem variação | Descartar; agregar em nº de medicamentos alterados | T1.8, T1.9 |
-| `encounter_id`, `patient_nbr` | Identificadores | Não são features (`patient_nbr` só para o split) | T1.6, T1.7 |
-| `payer_code` | 39,6% missing, sinal fraco (V=0,03) | Candidata; testar no modelo | T1.9, T2 |
-| `medical_specialty` | 49,1% missing, 73 níveis | Manter com `?` como categoria e níveis raros agrupados | T1.9 |
-| `max_glu_serum` | 94,7% não medido; sinal fraco (V=0,01) | Candidata fraca | T1.9 |
-| `*_id` vs `*_id_desc` | Mesma informação | Manter só uma | T1.9 |
+| `weight` | 96,9% missing; taxa igual com e sem valor (11,2% vs 11,2%) | Descartar | D15 |
+| `examide`, `citoglipton` | Constantes | Descartar | D15 |
+| 13 medicamentos com ≥99,3% `No` (`nateglinide`, `chlorpropamide`, `acetohexamide`, `tolbutamide`, `acarbose`, `miglitol`, `troglitazone`, `tolazamide`, `glyburide-metformin`, `glipizide-metformin`, `glimepiride-pioglitazone`, `metformin-rosiglitazone`, `metformin-pioglitazone`) | Quase sem variação | Descartar; agregar em nº de medicamentos alterados | D14, D15 |
+| `encounter_id`, `patient_nbr` | Identificadores | Não são features (`patient_nbr` só para o split) | D11, D13 |
+| `payer_code` | 39,6% missing, sinal fraco (V=0,03) | Testada na ablação: fica | D18 |
+| `medical_specialty` | 49,1% missing, 73 níveis | Manter com `?` como categoria e níveis raros agrupados | D16 |
+| `max_glu_serum` | 94,7% não medido; sinal fraco (V=0,01) | Testada na ablação: fica | D18 |
+| `*_id` vs `*_id_desc` | Mesma informação | Manter só a `_desc` | D15 |
 
 ## Figuras
 

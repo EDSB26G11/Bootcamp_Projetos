@@ -1,4 +1,4 @@
-# Features aprovadas (T1.6)
+# Features aprovadas
 
 Colunas de `data/processed/diabetic_data_clean.csv` que podem entrar no modelo
 por serem conhecidas **no momento da alta**. Resulta das decisões D8–D12 em
@@ -6,7 +6,7 @@ por serem conhecidas **no momento da alta**. Resulta das decisões D8–D12 em
 
 Aprovar aqui quer dizer só "não há fuga de informação". Se cada coluna fica no
 modelo final (constantes, redundantes, quase sem variação, código vs.
-descrição) decide-se em T1.8/T1.9 e está no
+descrição) decidiu-se na D15 e está no
 [dicionário de variáveis](dicionario_variaveis.md).
 
 ## Resumo
@@ -14,7 +14,7 @@ descrição) decide-se em T1.8/T1.9 e está no
 | | Colunas |
 |---|---|
 | Originais aprovadas | 47 (as 50 originais menos `readmitted`, `encounter_id`, `patient_nbr`) |
-| Descrições criadas no pipeline | 3 (`*_desc`; a mesma informação que o código, escolher um dos dois em T1.9) |
+| Descrições criadas no pipeline | 3 (`*_desc`; a mesma informação que o código; ficam só as `_desc`, D15) |
 | Excluídas por definição (D11) | `readmitted`, `encounter_id`, `patient_nbr` |
 | Target | `target` (D6) |
 
@@ -38,14 +38,13 @@ Estes pressupostos têm de aparecer no relatório final.
 | Histórico (ano anterior, P13) | `number_outpatient`, `number_emergency`, `number_inpatient` |
 | Demográficas | `age`, `gender`, `race` (entram no modelo e na análise de fairness) |
 
-`weight` não entrou em nenhuma das decisões da T1.6. É registado no
-internamento, por isso não há risco de fuga, mas tem 96,9% de missing e a
-proposta é descartá-lo em T1.9. Fica contado nas 47 colunas originais até essa
-decisão.
+`weight` não entrou em nenhuma das decisões sobre a disponibilidade na alta. É
+registado no internamento, por isso não há risco de fuga, mas tem 96,9% de
+missing e saiu do modelo (D15). Fica contado nas 47 colunas originais.
 
 ## Regra para variáveis derivadas (D12)
 
-Qualquer feature construída em T1.8 tem de cumprir:
+Qualquer feature construída (D14, D28) tem de cumprir:
 
 1. **Nada de agregações por doente sobre o dataset completo** (ex.: nº de
    encontros do doente, média de internamentos do doente). Incluem
@@ -54,7 +53,7 @@ Qualquer feature construída em T1.8 tem de cumprir:
    anterior", "nº de encontros até agora"). A ordem não é garantidamente
    temporal (P17).
 
-## Features do modelo (T1.8–T1.10)
+## Features do modelo
 
 Das colunas aprovadas acima, o modelo usa **34 features**, definidas em
 `src/features/build.py` (D14, D15). O pré-processamento está em
@@ -72,7 +71,7 @@ com ≥ 99,3% `No` (só contam em `n_meds*`), `change`, `diabetesMed`, `diag_1�
 e `age` em bruto e os 3 `*_id` (ficam as `_desc`). O motivo de cada uma está
 em `DROPPED`.
 
-Como usar na modelação (T2):
+Como usar na modelação:
 
 ```python
 from sklearn.linear_model import LogisticRegression
@@ -85,7 +84,7 @@ pipe = make_pipeline(build_preprocessor(), LogisticRegression(max_iter=2000))
 cross_val_score(pipe, data.X_train, data.y_train, cv=cv_splits(data), scoring="average_precision")
 ```
 
-O teste (`data.X_test`) só se usa na avaliação final (T3.6).
+O teste (`data.X_test`) só se usa na avaliação final.
 
 ## Decidido depois
 

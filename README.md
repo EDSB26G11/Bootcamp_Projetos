@@ -54,8 +54,8 @@ readmissões a 30%, contra 51,1% da regra: uma vantagem pequena (+1,3 pp) e ince
 Hugging Face (Kumo Tabular) empatou com o nosso, com custos maiores. O modelo prioriza, não prova que o
 follow-up evita readmissões.
 
-_Resultados da validação cruzada (previsões out-of-fold). A confirmação no teste faz-se uma única vez, antes
-da entrega (T3.6)._
+_Os números são da validação cruzada (previsões out-of-fold), exceto os do teste, avaliado uma única vez a
+28/11._
 
 ## Índice
 
@@ -72,7 +72,7 @@ Os notebooks em `notebooks/` fazem o trabalho de cada fase, um por fase:
 | [04_tuning_selection](notebooks/04_tuning_selection.ipynb) | Modelação | seleção do modelo, ablação, threshold pela capacidade, curva de ganhos |
 | [05_interpretation_fairness](notebooks/05_interpretation_fairness.ipynb) | Avaliação | importância por permutação, métricas por idade/raça/sexo |
 | [06_deployment](notebooks/06_deployment.ipynb) | Deployment | refit, gravar o modelo (skops), testar a app |
-| [07_kumo_challenger](notebooks/07_kumo_challenger.ipynb) | Modelação | Kumo Tabular (Hugging Face) como desafiante do v1 nas mesmas OOF: poucos rótulos, custos, importância por permutação (T2.3, D23); não entra na app |
+| [07_kumo_challenger](notebooks/07_kumo_challenger.ipynb) | Modelação | Kumo Tabular (Hugging Face) como desafiante do v1 nas mesmas OOF: poucos rótulos, custos, importância por permutação (D23); não entra na app |
 
 Documentação em `docs/`:
 
@@ -81,12 +81,12 @@ Documentação em `docs/`:
 - [data_preparation.md](docs/data_preparation.md) — o que faz `src/data_preparation.py` e como correr (leitura e validação dos dados, descodificação dos IDs)
 - [eda_summary.md](docs/eda_summary.md) — resumo dos achados de `notebooks/01_eda.ipynb`
 - [dicionario_variaveis.md](docs/dicionario_variaveis.md) — todas as variáveis: significado, exclusão, ajuste e variáveis derivadas
-- [anexo_kumo_tabular.md](docs/anexo_kumo_tabular.md) — nota da T2.3: o Kumo Tabular (Hugging Face Hub) como desafiante do v1, resultados, custos e decisão (D23)
+- [anexo_kumo_tabular.md](docs/anexo_kumo_tabular.md) — o Kumo Tabular (Hugging Face Hub) como desafiante do v1, resultados, custos e decisão (D23)
 - [anexo_medicamentos.md](docs/anexo_medicamentos.md) — classes, uso e contexto dos 23 medicamentos do dataset
 - [features_aprovadas.md](docs/features_aprovadas.md) — colunas conhecidas no momento da alta e as 34 features do modelo (feature engineering, seleção e pré-processamento)
 - [model_card.md](docs/model_card.md) — model card do modelo v1 (uso previsto, usos excluídos, dados, avaliação, equidade, limites); copiado para `models/v1/README.md` ao gravar o modelo
 - [modelacao_base.md](docs/modelacao_base.md) — modelação: regras, números de referência e decisões
-- [monitoring.md](docs/monitoring.md) — plano de monitorização do modelo em uso (T4.5): o que medir, referências e ações
+- [monitoring.md](docs/monitoring.md) — plano de monitorização do modelo em uso: o que medir, referências e ações
 - [ai_usage.md](docs/ai_usage.md) — como foi usada a IA no projeto e como se garantiu um uso responsável
 - [figures/](docs/figures/) — figuras da EDA, geradas por `python -m src.report_figures` (as de modelação e as páginas do relatório ficam em `reports/figures/`)
 
@@ -133,7 +133,7 @@ Todos os comandos correm a partir da raiz do repositório:
   números usados no texto (`reports/deck_numbers.json`): `python -m src.deck_figures`
 - Medições feitas antes do teste, só no treino: `python scripts/tuning_v1.py` (D27),
   `python scripts/feature_screen_v1.py` (D28) e `python scripts/last_checks_v1.py` (D29); resultados em `reports/`
-- Avaliação única no teste (T3.6): `python scripts/evaluate_test_v1.py` (recusa voltar a correr; resultados em `reports/test_results_v1.json`)
+- Avaliação única no teste: `python scripts/evaluate_test_v1.py` (recusa voltar a correr; resultados em `reports/test_results_v1.json`)
 - Formatação do código (W3): `black src scripts tests app.py` (configuração em `pyproject.toml`)
 - Ordem dos notebooks: `00` e `01` (exploração; o `00` usa o `.venv-profiling`) → `02` (verificação da preparação) → `03` (baselines e candidatos) → `04` (previsões out-of-fold, ablação, threshold) → `05` e `06` (leem as OOF do `04`) → `07` (opcional: Kumo Tabular, no `.venv-kumo` com GPU; os resultados já estão em `reports/kumo_*.csv`) → `Projeto_Final`
 - App (depois de gravar o modelo no `06_deployment`): `python -m src.app`. Mostra o risco estimado, a posição da alta e a recomendação (follow-up ou não) com a capacidade de 30% (D26). As altas para outra instituição, internamento, apoio domiciliário ou paliativos aparecem como "fora da lista" (D21)
@@ -153,7 +153,7 @@ Todos os comandos correm a partir da raiz do repositório:
   .venv-kumo\Scripts\python -m pip install -r requirements-kumo.txt
   .venv-kumo\Scripts\python -m ipykernel install --user --name bootcamp-kumo --display-name "Bootcamp (kumo)"
   ```
-  Abrir o notebook com o kernel *Bootcamp (kumo)*. No Colab (T4) basta `pip install -r requirements-kumo.txt`. Os pesos do modelo (~110 MB) descarregam-se do Hugging Face na primeira utilização.
+  Abrir o notebook com o kernel *Bootcamp (kumo)*. No Colab basta `pip install -r requirements-kumo.txt`. Os pesos do modelo (~110 MB) descarregam-se do Hugging Face na primeira utilização.
 
 ## Estrutura do repositório
 

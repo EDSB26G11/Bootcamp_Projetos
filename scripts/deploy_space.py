@@ -1,4 +1,4 @@
-"""Publica a app no Hugging Face Spaces (T4.3).
+"""Publica a app no Hugging Face Spaces.
 
 Envia para o Space só o que a app precisa para correr: app.py, o código de
 src/, o modelo de models/v1/, requirements-space.txt

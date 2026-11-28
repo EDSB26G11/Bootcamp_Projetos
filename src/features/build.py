@@ -1,5 +1,5 @@
 """
-Feature engineering (T1.8, D14) e seleção de colunas para o modelo (T1.9, D15).
+Feature engineering (D14) e seleção de colunas para o modelo (D15).
 
 Todas as features são calculadas linha a linha, só com informação do próprio
 encontro: nenhuma agregação por doente nem ordem do encounter_id (D12).
@@ -80,7 +80,7 @@ def icd9_group(codes: pd.Series) -> pd.Series:
 
 
 def build_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Acrescenta as features da T1.8 (D14). Não remove nenhuma coluna."""
+    """Acrescenta as features novas (D14). Não remove nenhuma coluna."""
     df = df.copy()
     # Idade: banda como ordinal 0-9 ("[70-80)" -> 7).
     df["age_band"] = df["age"].str.extract(r"\[(\d+)", expand=False).astype(int) // 10
@@ -103,7 +103,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-# --- T1.9: colunas que entram no modelo (D15) --------------------------------
+# --- Colunas que entram no modelo (D15) -------------------------------------
 
 NUMERIC_FEATURES = [
     "age_band",
@@ -116,7 +116,7 @@ NUMERIC_FEATURES = [
     "n_meds_up",
     "n_meds_down",
 ]
-# Contagens muito assimétricas (66-89% de zeros): log1p no pipeline (T1.10).
+# Contagens muito assimétricas (66-89% de zeros): log1p no pipeline.
 COUNT_FEATURES = VISIT_COLS + ["n_visits_prior"]
 BINARY_FEATURES = ["diabetes_complicated"]
 CATEGORICAL_FEATURES = [

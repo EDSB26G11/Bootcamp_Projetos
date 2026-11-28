@@ -638,7 +638,7 @@ def fig_ganhos(
             "Fonte: Diabetes 130-US hospitals (UCI), 1999–2008. Faixa cinzenta: cada 10% de altas com follow-up a "
             "mais encontra mais de 10% das readmissões (mais do que ao acaso). Regra simples: ordenar pelos "
             "internamentos no ano anterior, empates ao acaso (média de 20 sorteios). Altas elegíveis: altas para a "
-            "comunidade sem outro acompanhamento (D21). Previsões out-of-fold do treino; a confirmar no teste (T3.6).",
+            "comunidade sem outro acompanhamento (D21). Previsões out-of-fold do treino; no teste, avaliado uma vez, o modelo encontra 52,4% a 30%.",
         )
         return fig
     else:

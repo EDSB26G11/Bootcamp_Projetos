@@ -1,4 +1,4 @@
-# Plano de monitorização do modelo v1 (T4.5)
+# Plano de monitorização do modelo v1
 
 **Estado: proposta.** O modelo ainda não está em uso num hospital. Este plano diz o que medir quando
 estiver, com que frequência, contra que valores de referência e o que fazer quando um valor sai do

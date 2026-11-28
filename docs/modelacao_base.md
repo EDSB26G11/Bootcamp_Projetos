@@ -1,6 +1,6 @@
 # Modelação: regras, números de referência e decisões
 
-Regras seguidas na modelação (T2.1–T2.4), os números de referência dos modelos comparados e as decisões
+Regras seguidas na modelação, os números de referência dos modelos comparados e as decisões
 tomadas. As decisões estão em [decisions.md](decisions.md); os critérios de sucesso em
 [problem_framing.md](problem_framing.md).
 

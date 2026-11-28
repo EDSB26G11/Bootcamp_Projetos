@@ -1,6 +1,6 @@
-# Anexo: Kumo Tabular como modelo desafiante (T2.3, D23)
+# Anexo: Kumo Tabular como modelo desafiante (D23)
 
-Nota da T2.3 (avaliar o Hugging Face Hub). Notebook: [notebooks/07_kumo_challenger.ipynb](../notebooks/07_kumo_challenger.ipynb).
+Avaliação do Hugging Face Hub. Notebook: [notebooks/07_kumo_challenger.ipynb](../notebooks/07_kumo_challenger.ipynb).
 Decisão: D23 em [decisions.md](decisions.md).
 
 ## O que se avaliou no Hugging Face Hub
@@ -8,7 +8,7 @@ Decisão: D23 em [decisions.md](decisions.md).
 1. **Space `murtaza65/diabetes-readmission-prediction-live`** (6/11): não serve. Não tem licença, foi
    treinado com o dataset inteiro, incluindo os nossos doentes de teste, e o split não é por doente
    (fuga). Ver ponto 4 de [modelacao_base.md](modelacao_base.md).
-2. **Kumo Tabular** (NVIDIA, Apache-2.0, pesos de ~110 MB no Hub): modelo tabular pré-treinado (Lab W5_1).
+2. **Kumo Tabular** (NVIDIA, Apache-2.0, pesos de ~110 MB no Hub): modelo tabular pré-treinado.
    Não se treina nos nossos dados: recebe altas rotuladas como *contexto* no momento da previsão.
    Testado como **desafiante** do v1 (HistGradientBoosting, D17).
 
@@ -62,6 +62,6 @@ O Kumo Tabular **empata** com o v1 na ordenação e na calibração, mas custa m
 de 14 vezes mais lento por fold, obriga a enviar dados de doentes com o modelo e é menos estável de
 explicar. Só ajudaria com poucos rótulos, o que não é o nosso caso. **Recomendação: manter o
 HistGradientBoosting como modelo v1.** O Kumo fica como desafiante documentado e não entra na app nem
-em `models/`. O Hugging Face Hub usa-se para publicar o modelo v1 e o Space da app (T4.1, T4.3).
+em `models/`. O Hugging Face Hub usa-se para publicar o modelo v1 e o Space da app.
 
 Estado: a equipa decidiu a 8/11 usar o Hub só para publicar (D23). Este teste confirma a decisão.

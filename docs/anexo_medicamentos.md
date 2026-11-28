@@ -46,7 +46,7 @@ um erro de escrita de *sitagliptin* (inibidor da DPP-4, aprovada nos EUA em
 hipóteses está confirmada**: não citar no relatório sem fonte. Para o modelo é
 irrelevante, porque ambas saem por serem constantes.
 
-## Implicações para o modelo (T1.8, T1.9)
+## Implicações para o modelo
 
 - Com variação suficiente para usar individualmente: `insulin`, `metformin`,
   `glipizide`, `glyburide`, `pioglitazone`, `rosiglitazone`, `glimepiride`.

@@ -1,4 +1,4 @@
-"""Avaliação única no teste (T3.6) do modelo v1 congelado (D27–D29), com as metas aceites na D20.
+"""Avaliação única no teste do modelo v1 congelado (D27–D29), com as metas aceites na D20.
 
 Corre uma só vez: recusa voltar a correr se reports/test_results_v1.json já existir. Usa o modelo e o corte
 gravados (models/v1, threshold_k30 = capacidade de 30%, D26), sem nada aprendido no teste. Os intervalos de

@@ -1,5 +1,5 @@
 """
-Ponto de corte pela capacidade da equipa de follow-up (T3.3).
+Ponto de corte pela capacidade da equipa de follow-up.
 
 Um só corte por capacidade k (sem tiers): sinaliza-se a fração k de altas com
 maior risco. Calcula-se sobre as previsões OOF do treino; o teste só serve

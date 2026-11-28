@@ -1,7 +1,7 @@
 """
-Pipeline reprodutível de pré-processamento (T1.10, D16).
+Pipeline reprodutível de pré-processamento (D16).
 
-Junta o ficheiro processado, o split por doente (D13) e as features (T1.8/T1.9)
+Junta o ficheiro processado, o split por doente (D13) e as features
 e devolve um ColumnTransformer que só é ajustado no treino. Uso típico:
 
     data = load_model_data()
@@ -37,7 +37,7 @@ MIN_CATEGORY_COUNT = 100
 @dataclass
 class ModelData:
     """Dados de modelação separados por doente (D13): features e target do treino, o doente e o fold de cada
-    linha de treino, e o teste, que só se usa uma vez, na avaliação final (T3.6)."""
+    linha de treino, e o teste, que só se usa uma vez, na avaliação final."""
 
     X_train: pd.DataFrame
     y_train: pd.Series

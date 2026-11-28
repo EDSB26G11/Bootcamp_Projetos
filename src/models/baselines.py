@@ -1,5 +1,5 @@
 """
-Baselines da T2.1: a fasquia que os modelos candidatos têm de bater.
+Baselines: a fasquia que os modelos candidatos têm de bater.
 
 Os rankers são estimadores scikit-learn sem aprendizagem, para passarem pelo
 mesmo cv_evaluate que os modelos a sério.
@@ -74,8 +74,8 @@ def hist_gradient_boosting(**preprocessor_kwargs):
 
 
 def candidate_models() -> dict:
-    """Modelos candidatos da T2.2, com o pré-processamento comum (D16) e uma
-    configuração razoável; o tuning fica para a fase seguinte. O modelo v1 é
+    """Modelos candidatos, com o pré-processamento comum (D16) e uma
+    configuração razoável; o tuning mediu-se depois (D27). O modelo v1 é
     o HistGradientBoosting (D17)."""
     return {
         "random_forest": make_pipeline(

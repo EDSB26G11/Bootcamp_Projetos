@@ -1,5 +1,5 @@
 """
-Definição da população elegível (T1.4) e do target (T1.5).
+Definição da população elegível e do target.
 """
 
 import pandas as pd

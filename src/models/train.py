@@ -1,5 +1,5 @@
 """
-Treino, registo de experiências (T2.4) e gravação do modelo final.
+Treino, registo de experiências e gravação do modelo final.
 
 Cada corrida que entra na comparação fica em reports/experiments.csv, incluindo
 as que correm mal (docs/modelacao_base.md, "Armadilhas"), no formato da W6:

@@ -1,12 +1,12 @@
 """
-Kumo Tabular (NVIDIA, Hugging Face Hub) como modelo desafiante do v1 (T2.3, D23).
+Kumo Tabular (NVIDIA, Hugging Face Hub) como modelo desafiante do v1 (D23).
 
 Não substitui o HistGradientBoosting v1 (D17), não entra na app nem em models/.
 Precisa do ambiente à parte de requirements-kumo.txt (torch + sdm); o torch e o
 sdm só se importam quando o modelo corre, para os testes não precisarem deles.
 
 O Kumo Tabular não é treinado nos nossos dados: recebe as altas rotuladas como
-*contexto* no momento da previsão (Lab W5_1). Por isso:
+*contexto* no momento da previsão. Por isso:
 
 - `fit` só guarda o contexto: uma amostra estratificada pelo target, tirada só
   das linhas que recebe (o treino do fold), com as 34 features em bruto (D15),
@@ -59,7 +59,7 @@ def stratified_context(y, n: int, random_state: int = SEED) -> np.ndarray:
 
 
 def column_types(columns) -> dict:
-    """Tipos de coluna declarados, como no Lab W5_1: as categóricas de D15 e o
+    """Tipos de coluna declarados: as categóricas de D15 e o
     target como categóricos, o resto numérico."""
     import sdm
 

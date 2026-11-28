@@ -1,5 +1,5 @@
 """
-Split agrupado por doente (T1.7, D13).
+Split agrupado por doente (D13).
 """
 
 import pandas as pd
@@ -15,7 +15,7 @@ def assign_splits(df: pd.DataFrame) -> pd.DataFrame:
 
     Teste e folds usam StratifiedGroupKFold por patient_nbr, estratificado pelo
     target: nenhum doente aparece em duas partes e todas ficam com a mesma taxa
-    de positivos. O teste só se usa uma vez, na avaliação final (T3.6).
+    de positivos. O teste só se usa uma vez, na avaliação final.
     """
     out = df[["encounter_id", "patient_nbr", "target"]].reset_index(drop=True)
     outer = StratifiedGroupKFold(n_splits=TEST_FOLDS, shuffle=True, random_state=SEED)

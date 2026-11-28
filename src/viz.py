@@ -1,5 +1,5 @@
 """
-Gráficos no padrão IBCS (aula W8, T3.7), com o mesmo estilo em todo o projeto:
+Gráficos no padrão IBCS (aula W8), com o mesmo estilo em todo o projeto:
 relatório (Projeto_Final), EDA (docs/figures) e deck (src/deck_figures.py).
 
 Layout de uma página de relatório (report_page), igual à curva de ganhos:

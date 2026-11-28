@@ -1,5 +1,5 @@
 """
-Parser do IDS_mapping.csv e descodificação dos IDs (T1.2).
+Parser do IDS_mapping.csv e descodificação dos IDs.
 """
 
 import io

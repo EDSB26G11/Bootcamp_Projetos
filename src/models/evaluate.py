@@ -1,5 +1,5 @@
 """
-Métricas e avaliação em CV (T2.1–T2.4, regras 4 e 5 de docs/modelacao_base.md).
+Métricas e avaliação em CV (regras 4 e 5 de docs/modelacao_base.md).
 
 A métrica principal é a PR-AUC. O recall@k responde à pergunta do negócio:
 que fração das readmissões se apanha se a equipa de follow-up só chegar aos
@@ -117,7 +117,7 @@ def oof_permutation_importance(model, data: ModelData, n_repeats: int = 5) -> pd
 
 
 def metrics_by_group(y, scores, groups, k: float = 0.10, min_n: int = 100) -> pd.DataFrame:
-    """Métricas por grupo (idade, raça, sexo) para a fairness (T3.5).
+    """Métricas por grupo (idade, raça, sexo) para a fairness.
 
     O top k% é calculado na população toda (a equipa de follow-up é só uma),
     e depois vê-se, em cada grupo, a taxa de sinalizados e o recall.
