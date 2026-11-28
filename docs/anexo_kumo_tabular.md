@@ -46,8 +46,8 @@ Fonte: `reports/kumo_vs_v1_summary.csv`, `reports/kumo_cv_folds.csv`.
    treino, por isso esta vantagem não se aplica. Fonte: `reports/kumo_learning_curve.csv`,
    `reports/figures/kumo_learning_curve.png`.
 3. **Custos** (`reports/kumo_costs.csv`):
-   - O Kumo com contexto de 55k demora 129 s por fold só a prever, numa GPU (RTX 4050). O v1 treina e
-     prevê em 9 s, em CPU.
+   - O Kumo com contexto de 55k demora cerca de 2 minutos por fold só a prever, numa GPU (RTX 4050). O v1
+     treina e prevê em menos de 10 s, em CPU.
    - O Kumo precisa de uma GPU para ser utilizável. Pesa ~110 MB, contra 2,9 MB do `model.skops` do v1.
    - **O contexto com dados de doentes tem de viajar com o modelo**: ~10 MB de altas rotuladas (55k), que
      a app teria de guardar e proteger. O v1 só guarda parâmetros.

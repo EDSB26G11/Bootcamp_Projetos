@@ -152,7 +152,7 @@ def save_model(model, data: ModelData, oof_scores, path: str = MODEL_DIR, **meta
     sio.dump(model, path / "model.skops")
     (path / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")
     # O model card escreve-se em docs/model_card.md (versionado) e copia-se
-    # para junto do modelo, que não é versionado.
+    # para junto do modelo.
     card = path / "README.md"
     if MODEL_CARD.exists():
         card.write_text(MODEL_CARD.read_text(encoding="utf-8"), encoding="utf-8")

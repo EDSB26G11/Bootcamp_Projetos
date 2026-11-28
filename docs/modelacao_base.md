@@ -16,8 +16,8 @@ tomadas. As decisões estão em [decisions.md](decisions.md); os critérios de s
 
 ## Regras
 
-1. **O teste não se abre.** `data.X_test` só se usa uma vez, na avaliação final (T3.6). Toda a
-   comparação é feita nos 5 folds de `cv_splits(data)`.
+1. **O teste usa-se uma única vez.** `data.X_test` só entrou na avaliação final, a 28/11
+   (`scripts/evaluate_test_v1.py`). Toda a comparação é feita nos 5 folds de `cv_splits(data)`.
 2. **Sempre os mesmos folds.** Usar `cv_splits(data)`, não `KFold` nem `StratifiedKFold`: os folds de D13
    garantem que nenhum doente está no treino e na validação ao mesmo tempo.
 3. **O pré-processamento vai dentro do pipeline.** Nada de `fit` no conjunto todo antes da CV, nem

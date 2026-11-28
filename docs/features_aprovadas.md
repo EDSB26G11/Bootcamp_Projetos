@@ -36,7 +36,7 @@ Estes pressupostos têm de aparecer no relatório final.
 | Administrativas | `admission_type_id`, `admission_source_id`, `payer_code`, `medical_specialty` |
 | Internamento | `time_in_hospital`, `num_lab_procedures`, `num_procedures`, `num_medications` |
 | Histórico (ano anterior, P13) | `number_outpatient`, `number_emergency`, `number_inpatient` |
-| Demográficas | `age`, `gender`, `race` (uso por fairness decide-se em T3.5) |
+| Demográficas | `age`, `gender`, `race` (entram no modelo e na análise de fairness) |
 
 `weight` não entrou em nenhuma das decisões da T1.6. É registado no
 internamento, por isso não há risco de fuga, mas tem 96,9% de missing e a
@@ -87,10 +87,12 @@ cross_val_score(pipe, data.X_train, data.y_train, cv=cv_splits(data), scoring="a
 
 O teste (`data.X_test`) só se usa na avaliação final (T3.6).
 
-## Ainda por decidir noutras tarefas
+## Decidido depois
 
-- T2 (ablação feita a 6/11, D18): `payer_code` fica (retirá-lo piora a
-  PR-AUC nos 5 folds); o indicador de registo incompleto (D5) não entra;
-  `max_glu_serum` não muda o modelo e o critério manda retirá-lo, a confirmar
-  pela equipa. Enquanto não for confirmado, o modelo usa as 34 features.
-- T3.5: usar `race`, `gender` e `age_band` no modelo ou só para avaliar fairness.
+- Ablação (D18): `payer_code` fica (retirá-lo piora a PR-AUC nos 5 folds); o
+  indicador de registo incompleto (D5) não entra; `max_glu_serum` fica (14/11).
+  O modelo usa as 34 features.
+- `race`, `gender` e `age_band` entram no modelo e servem também para a análise
+  de fairness (notebook 05).
+- Duas features novas (Charlson e HbA1c × medicação alterada) foram testadas e
+  não entram (D28).

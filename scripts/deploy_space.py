@@ -1,7 +1,7 @@
 """Publica a app no Hugging Face Spaces (T4.3).
 
 Envia para o Space só o que a app precisa para correr: app.py, o código de
-src/, o modelo de models/v1/ (que não está no Git), requirements-space.txt
+src/, o modelo de models/v1/, requirements-space.txt
 (como requirements.txt) e o README do Space (docs/space_README.md, que tem a
 configuração do Space no cabeçalho). Os dados não vão para o Space.
 

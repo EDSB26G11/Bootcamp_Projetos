@@ -165,7 +165,7 @@ Bootcamp_Projetos/
 ├── notebooks/         # um notebook por fase
 ├── Projeto_Final.ipynb  # relatório final, corre do início ao fim
 ├── src/               # código-fonte (data/, features/, pipeline.py, models/, viz.py para os gráficos IBCS, app.py)
-├── models/            # modelo final em models/v1/: model.skops, config.json e model card (gerado localmente, não versionado)
+├── models/            # modelo final em models/v1/: model.skops, config.json e model card (versionado: o CI publica-o no Space)
 ├── reports/           # experiments.csv (comparação atual), experiments_v1.csv (histórico), ablação, capacidade, matrizes de confusão e figures/
 ├── tests/             # testes (pytest)
 ├── docs/              # documentação, decisões e figuras da EDA
