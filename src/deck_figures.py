@@ -539,7 +539,7 @@ def fig_ganhos(
     g: pd.DataFrame, k_cap: int = 30, page: bool = False, n: int | None = None, pos: int | None = None, figsize=None
 ):
     """Curva de ganhos acumulados (IBCS): modelo a verde, regra a preto, acaso a
-    tracejado; faixa cinzenta onde cada follow-up extra rende mais do que ao acaso;
+    tracejado; faixa cinzenta onde cada follow-up extra encontra mais do que ao acaso;
     linha vertical na capacidade (D26) com os três valores escritos.
     page=True acrescenta a mensagem, o título em três linhas e o rodapé (relatório)."""
     cut = _gain_until(g)
@@ -548,7 +548,7 @@ def fig_ganhos(
     ax.text(
         cut / 2,
         97,
-        "Cada follow-up extra rende\nmais do que ao acaso",
+        "Cada follow-up extra encontra\nmais do que ao acaso",
         ha="center",
         va="top",
         fontsize=FONT - 2,
