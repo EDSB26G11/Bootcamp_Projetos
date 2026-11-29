@@ -16,6 +16,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# O mínimo de acesso (W9): os dois jobs só leem o código. O deploy escreve no
+# Hugging Face com o secret TAFS, não com o token do GitHub.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
