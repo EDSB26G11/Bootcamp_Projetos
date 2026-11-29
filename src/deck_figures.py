@@ -302,10 +302,10 @@ def confusion(y, s, t) -> dict:
 # linhas; TP em cima à esquerda, FP em cima à direita, FN em baixo à esquerda,
 # TN em baixo à direita. Positivo = readmissão em menos de 30 dias.
 CELLS = {
-    (0, 0): ("tp", "TP", GREEN, INK, "readmissões encontradas"),
-    (0, 1): ("fp", "FP", CONTEXT, INK, "follow-ups sem readmissão"),
-    (1, 0): ("fn", "FN", INK, "white", "readmissões que escapam"),
-    (1, 1): ("tn", "TN", "white", INK, "bem deixadas de fora"),
+    (0, 0): ("tp", "TP", GREEN, INK, "readmissões\ncom follow-up"),
+    (0, 1): ("fp", "FP", CONTEXT, INK, "follow-ups\nsem readmissão"),
+    (1, 0): ("fn", "FN", INK, "white", "readmissões\nsem follow-up"),
+    (1, 1): ("tn", "TN", "white", INK, "sem readmissão\nnem follow-up"),
 }
 
 
