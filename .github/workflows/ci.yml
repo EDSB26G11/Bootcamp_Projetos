@@ -1,7 +1,8 @@
 # CI e deploy (T4.4, T4.3).
 # 1. test: em cada push e pull request, gera os dados processados a partir de
-#    data/raw/ e corre o pytest. Sem este passo, os testes que precisam de
-#    data/processed/ saltavam e o CI ficava verde sem testar quase nada.
+#    data/raw/, corre o pytest e o quality gate (scripts/check_quality.py, metas
+#    da D20). Sem gerar os dados, os testes que precisam de data/processed/
+#    saltavam e o CI ficava verde sem testar quase nada.
 # 2. deploy: só num push para a main (ou à mão, em Actions → Run workflow), e só
 #    se os testes passarem: envia a app e o modelo para o Hugging Face Spaces.
 #    Precisa do secret TAFS (token Write do Hugging Face) em
@@ -36,6 +37,10 @@ jobs:
         run: python -m src.data_preparation
       - name: Testes
         run: python -m pytest tests/ -v -rs
+      # Quality gate (W9/W10): metas da D20, fixadas antes do teste, medidas nas previsões out-of-fold do
+      # treino. Se uma falhar, o job fica vermelho e o deploy não corre. A tabela aparece no Summary.
+      - name: Quality gate (metas da D20)
+        run: python scripts/check_quality.py
 
   deploy:
     needs: test
