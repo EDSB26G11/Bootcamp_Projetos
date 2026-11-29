@@ -49,8 +49,10 @@ atinge PR-AUC 0,234 ± 0,008 na validação cruzada (ordem ao acaso 0,113; regre
 risco bem calibrado (previsto e observado a menos de 1 pp em todos os decis). Com follow-up aos 30% de altas
 elegíveis com maior risco (D26), encontra 52,2% das readmissões, contra 49,6% com a regra simples de ordenar
 por internamentos anteriores; até 30%, cada follow-up a mais encontra mais readmissões do que ao acaso. No teste,
-avaliado uma única vez, o modelo confirma a ordenação (PR-AUC 0,227 contra 0,169 da regra) e encontra 52,4% das
-readmissões a 30%, contra 51,1% da regra: uma vantagem pequena (+1,3 pp) e incerta (IC 95% de −0,8 a +3,3 pp). Um modelo pré-treinado do
+avaliado uma única vez, o modelo ordena claramente melhor do que a regra (PR-AUC 0,227 contra 0,169). Mas, com a
+capacidade escolhida (30% das altas elegíveis), a vantagem é pequena e incerta: encontra 52,4% das readmissões,
+contra 51,1% da regra (+1,3 pp, IC 95% de −0,8 a +3,3). O risco continua fiável em todas as altas; nas
+elegíveis, o decil de maior risco sobrestima 2,25 pp. Um modelo pré-treinado do
 Hugging Face (Kumo Tabular) empatou com o nosso, com custos maiores. O modelo prioriza, não prova que o
 follow-up evita readmissões.
 
@@ -134,10 +136,11 @@ Todos os comandos correm a partir da raiz do repositório:
 - Medições feitas antes do teste, só no treino: `python scripts/tuning_v1.py` (D27),
   `python scripts/feature_screen_v1.py` (D28) e `python scripts/last_checks_v1.py` (D29); resultados em `reports/`
 - Avaliação única no teste: `python scripts/evaluate_test_v1.py` (recusa voltar a correr; resultados em `reports/test_results_v1.json`)
+- Quality gate (W9/W10): `python scripts/check_quality.py` recalcula as previsões out-of-fold do v1 e verifica as metas da D20 (PR-AUC e recall@30% acima da regra, decis a menos de 2 pp, corte a 30% ± 1 pp). Não usa o teste. Termina com código 1 se uma meta falhar
 - Formatação do código (W3): `black src scripts tests app.py` (configuração em `pyproject.toml`)
 - Ordem dos notebooks: `00` e `01` (exploração; o `00` usa o `.venv-profiling`) → `02` (verificação da preparação) → `03` (baselines e candidatos) → `04` (previsões out-of-fold, ablação, threshold) → `05` e `06` (leem as OOF do `04`) → `07` (opcional: Kumo Tabular, no `.venv-kumo` com GPU; os resultados já estão em `reports/kumo_*.csv`) → `Projeto_Final`
 - App (depois de gravar o modelo no `06_deployment`): `python -m src.app`. Mostra o risco estimado, a posição da alta e a recomendação (follow-up ou não) com a capacidade de 30% (D26). As altas para outra instituição, internamento, apoio domiciliário ou paliativos aparecem como "fora da lista" (D21)
-- CI e deploy (GitHub Actions, [.github/workflows/ci.yml](.github/workflows/ci.yml)): em cada push e pull request gera os dados processados e corre os testes; num push para a `main`, se os testes passarem, publica a app no Hugging Face Spaces ([SandraLurdes/Bootcampprojectodiabetes](https://huggingface.co/spaces/SandraLurdes/Bootcampprojectodiabetes)). Precisa do secret `TAFS` (token Write do Hugging Face) no repositório. À mão: `hf auth login` com um token de escrita no Space e `python scripts/deploy_space.py`. Envia `app.py`, `src/`, `models/v1/`, `requirements-space.txt` (como `requirements.txt`) e `docs/space_README.md` (como `README.md`); os dados não vão para o Space
+- CI e deploy (GitHub Actions, [.github/workflows/ci.yml](.github/workflows/ci.yml)): em cada push e pull request gera os dados processados, corre os testes e o quality gate; num push para a `main`, se os dois passarem, publica a app no Hugging Face Spaces ([SandraLurdes/Bootcampprojectodiabetes](https://huggingface.co/spaces/SandraLurdes/Bootcampprojectodiabetes)). Precisa do secret `TAFS` (token Write do Hugging Face) no repositório. À mão: `hf auth login` com um token de escrita no Space e `python scripts/deploy_space.py`. Envia `app.py`, `src/`, `models/v1/`, `requirements-space.txt` (como `requirements.txt`) e `docs/space_README.md` (como `README.md`); os dados não vão para o Space
 - Notebooks: `jupyter notebook` (ou abrir diretamente no VS Code)
 - Profiling automático (`notebooks/00_profiling.ipynb`): o `ydata-profiling` ainda exige pandas < 3, por isso usa um ambiente próprio:
   ```

@@ -123,7 +123,7 @@ dates; human review of every contact; calibration valid only for this population
   `docs/model_card.md`), **tracked in Git** (3 MB, no patient data). Model card has OOF results; the "Avaliação no
   teste" section is empty until T3.6.
 - Deployment (14 Nov): `.github/workflows/ci.yml` — job `test` (rebuilds processed data from `data/raw/`, runs
-  pytest, 76 tests) on every push/PR; job `deploy` on push to `main` if tests pass, via `scripts/deploy_space.py`
+  pytest, 85 tests, then the D20 quality gate `scripts/check_quality.py`) on every push/PR; job `deploy` on push to `main` if both pass, via `scripts/deploy_space.py`
   with secret `TAFS`. Space: `SandraLurdes/Bootcampprojectodiabetes` (public, ZeroGPU hardware; a dummy
   `@spaces.GPU` function lets it boot, the model runs on CPU).
 
@@ -134,7 +134,7 @@ dates; human review of every contact; calibration valid only for this population
 | Targets of D20 | **closed: aceite 28/11** (30%) |
 | Final test evaluation T3.6 (once) | **done 28/11** (`scripts/evaluate_test_v1.py`, `reports/test_results_v1.json`): 5 of 6 D20 targets met; calibration on eligible fails by 0.25 pp (top decile). Recall@30% 52.4% vs rule 51.1% (+1.3 pp, CI −0.8 to +3.3); PR-AUC 0.227 vs 0.169. Numbers in model card, problem_framing, Projeto_Final, README, deck v8 |
 | Deck (v8 in Teams, 26 slides, 30%, test numbers) | placeholders: date on cover, pilot length `[N]`, decision date `[data]`, D7 `[rever]` (A12); final PDF into the ZIP |
-| Code freeze `v1.0` tag + Moodle ZIP (`EDSB26_G11.csv` complete) | no tag yet; confirm the exact deadline with the lecturers (W12 was 23–27 Nov) |
+| Code freeze `v1.0` tag + Moodle ZIP (`EDSB26_G11.csv` complete) | no tag yet. **Deadline: Fri 4 Dec 2026, 22:00** (Moodle, Week 12, "Project delivery folder"; checked 29/11) |
 | Commit the working tree | figures restyle (src/viz.py, src/report_figures.py), roadmap clean-up, 30% (D26), monitoring, ai_usage, jupytext |
 | `docs/monitoring.md` (T4.5) | **done** (28/11): proposal with reference values from the OOF |
 | Test the Space with test-set cases and invalid inputs; demo script + plan B video | to do |
@@ -142,20 +142,6 @@ dates; human review of every contact; calibration valid only for this population
 | Fairness write-up | **done at 30%** in Projeto_Final §3.7, model card and deck slide 10 (race missing recall 24% vs 52%; 90–99 years 46%) |
 | LLM component T5 (W11) | **out of scope (D25, 18 Nov)**: one sentence in report and deck (done in deck A10). Don't build it without a new decision |
 | Tuning HGB | **closed (D27, 28/11)**: measured on the patient folds, no variant beats v1. New features (Charlson, HbA1c × medication change) **closed (D28)**: none helps. Model v1 is frozen; own HF model repo optional |
-| Rehearsals and Q&A bank | W13–14 |
-
----|---|
-| Capacity | 20% (D24, aceite); the app uses 30% (D26, `Proposta`) |
-| `max_glu_serum` (D18) | **closed**: stays |
-| Targets of D20 | `Proposta` — **must be closed before opening the test**; T0.6 stays open until then |
-| Final test evaluation T3.6 (once) + test numbers in model card and report (conclusions, Abstract at 20%) | to do — critical |
-| Deck PDF (≤ 30 slides, every name + number, Space link) | to do — critical |
-| Code freeze `v1.0` tag + Moodle ZIP (`EDSB26_G11.csv` complete) | W12 (23–27 Nov) — critical |
-| `docs/monitoring.md` (T4.5) | to do |
-| Test the Space with test-set cases and invalid inputs; demo script + plan B | to do |
-| Fairness discussion (eligible, k = 10%: `race` missing flagged 2%, recall 3% vs 16–29%; age 90–100 recall 10%) | numbers in notebook 05; write-up in report to do |
-| LLM component T5 (W11) | **out of scope (D25, 18 Nov)**: the model's gain is modest and it has no per-patient explanation, so an LLM note would sound more certain than the model is. One sentence on this goes in the report and deck. Don't build it without a new decision |
-| Tuning HGB; own HF model repo | optional |
 | Rehearsals and Q&A bank | W13–14 |
 
 ---
@@ -211,7 +197,7 @@ baseline + `number_inpatient` rule compared at the same capacity (W1, W6) · PR-
 threshold set by capacity, not 0.5 (W6) · experiment log with train/validation rows (W6) · Kumo adoption decided by
 evidence with a decision record, pinned commit and costs (W5, mirrors Lab W5_1) · skops with reviewed untrusted
 types (W5) · 3-level success criteria and stated limits (W1) · IBCS pages with message titles (W8) ·
-`.env` ignored, pinned `requirements.txt`, 76 tests run by CI on every push · Space deployed automatically from
+`.env` ignored, pinned `requirements.txt`, 85 tests and a D20 quality gate run by CI on every push · Space deployed automatically from
 `main` (W9–W10).
 
 ---
@@ -230,6 +216,6 @@ types (W5) · 3-level success criteria and stated limits (W1) · IBCS pages with
 ---
 
 ## 7. To confirm with lecturers / Moodle
-- Presentation slots (W13–14) and the exact code-freeze / ZIP deadline (W12).
+- Presentation slots (W13–14). The ZIP deadline is confirmed on Moodle: Fri 4 Dec 2026, 22:00.
 - That leaving out the W11 LLM/agent component (D25) is acceptable, i.e. that it isn't mandatory for the project.
 - The demo will run on the Space; plan B is a local run (W5 said local is an acceptable fallback).
