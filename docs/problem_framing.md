@@ -65,15 +65,15 @@ abrir o teste, para não se escolher a meta depois de ver o resultado.
 
 | Nível | Medida | Meta (PL) | Atual (OOF, capacidade 30%) | Como se confirma |
 |---|---|---|---|---|
-| **Modelo: prioridade** (2.ª parte da pergunta) | PR-AUC; recall e precisão nos 30% de maior risco | Bater a ordenação por `number_inpatient` à mesma capacidade, em PR-AUC e em recall@30% | PR-AUC 0,202 (ordenação por `number_inpatient`: 0,169; ao acaso: 0,096). Recall@30% 52,2% (49,6%; ao acaso 30%): +2,6 pp ± 1,8 entre folds, melhor em 4 de 5. Sensibilidade: recall@20% 40,1% (37,6%), recall@10% 25,0% (24,0%) | Teste, uma vez |
+| **Modelo: prioridade** (2.ª parte da pergunta) | PR-AUC; recall e precisão nos 30% de maior risco | Bater a ordenação por `number_inpatient` à mesma capacidade, em PR-AUC e em recall@30% | PR-AUC nas altas elegíveis 0,202 (ordenação por `number_inpatient`: 0,169; ao acaso: 0,096); em todas as altas 0,234 (0,176; ao acaso 0,113). Recall@30% 52,2% (49,6%; ao acaso 30%): +2,6 pp ± 1,8 entre folds, melhor em 4 de 5. Sensibilidade: recall@20% 40,1% (37,6%), recall@10% 25,0% (24,0%) | Teste, uma vez |
 | **Modelo: risco** (1.ª parte da pergunta) | Risco previsto contra readmissões observadas, por decis; Brier | Em cada decil, previsto e observado a menos de 2 pp; Brier abaixo do de prever sempre a taxa base | Previsto e observado a menos de 1 pp em todos os decis (maior diferença: 0,6 pp em todas as altas, 0,8 pp nas elegíveis). Brier nas elegíveis 0,083 (prever sempre a taxa base: 0,086). `reports/calibration_v1.csv` | Teste, uma vez |
 | **Operacional** | Fração de altas elegíveis com follow-up pelo corte, face à capacidade | O corte gravado (`threshold_k30` em `config.json`) sinaliza 30% ± 1 pp das altas elegíveis do teste | Nas OOF, 30,0% por construção | Teste, uma vez (B6 no `04_tuning_selection`) |
 | **Negócio** | Readmissões em menos de 30 dias encontradas por cada 1 000 altas elegíveis | Mais do que a ordenação por `number_inpatient` à mesma capacidade | 50 por 1 000 altas elegíveis (47 com `number_inpatient`, 29 ao acaso): 2 615 contra 2 487 readmissões encontradas em 15 731 follow-ups | Teste, uma vez; no deck, o diapositivo "modelo contra a regra" |
 
 **Resultado no teste (28/11, avaliação única):** cinco das seis metas cumprem-se. PR-AUC 0,227 contra 0,169
 da regra; recall@30% 52,4% contra 51,1% (+1,3 pp, IC 95% de −0,8 a +3,3); 49 readmissões por 1 000 altas
-contra 48; Brier 0,082 contra 0,085; 31,0% das altas elegíveis com follow-up pelo corte gravado. Falha a
-calibração nas elegíveis por 0,25 pp: no decil de maior risco, 24,6% previsto contra 22,4% observado (em
+contra 48 (a mesma comparação que o recall, com a mesma incerteza); Brier 0,082 contra 0,085; 31,0% das altas elegíveis com follow-up pelo corte gravado. Falha a
+calibração nas elegíveis por 0,25 pp: no decil de maior risco, 24,6% previsto contra 22,4% observado, uma diferença de 2,25 pp (em
 todas as altas, a maior diferença é 0,8 pp). Detalhe no [model card](model_card.md).
 
 O nível de negócio que interessa à Direção (menos readmissões) não se mede com dados históricos: o modelo

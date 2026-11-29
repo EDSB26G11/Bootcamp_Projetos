@@ -84,16 +84,20 @@ foram usadas antes (D13), das quais 13 101 elegíveis (D21). IC 95% por bootstra
 |---|---|---|
 | PR-AUC acima da regra (todas as altas) | 0,227 [0,210; 0,245] contra 0,169 [0,156; 0,184] | sim |
 | Recall@30% acima da regra (elegíveis) | 52,4% contra 51,1%: +1,3 pp [−0,8; +3,3] | sim, mas o IC inclui o zero |
-| Previsto e observado a menos de 2 pp em cada decil | 2,2 pp nas elegíveis (decil 10: 24,6% previsto, 22,4% observado); 0,8 pp em todas as altas | não, por 0,25 pp |
+| Previsto e observado a menos de 2 pp em cada decil | 2,25 pp nas elegíveis (decil 10: 24,6% previsto, 22,4% observado); 0,8 pp em todas as altas | não, por 0,25 pp |
 | Brier abaixo de prever sempre a taxa base (elegíveis) | 0,082 contra 0,085 | sim |
 | 30% ± 1 pp das altas elegíveis com follow-up pelo corte gravado | 31,0% | sim |
-| Readmissões encontradas por 1 000 altas acima da regra | 49 contra 48 | sim |
+| Readmissões encontradas por 1 000 altas acima da regra | 49 contra 48 | sim, mas o IC inclui o zero |
 
 Leitura: o modelo generaliza (PR-AUC 0,227 no teste contra 0,234 na validação) e ordena claramente melhor do
-que a regra simples. Na decisão a 30% de capacidade, a vantagem sobre a regra é pequena e incerta (+1,3 pp; na
-validação, +2,6 pp). O risco é fiável em todas as altas; nas elegíveis, o decil de maior risco sobrestima cerca
-de 2 pp. Com o corte gravado, 656 das 1 230 readmissões das altas elegíveis entram na lista (53,3%), com
-precisão de 16,2%. Nada foi afinado no teste.
+que a regra (PR-AUC 0,227 contra 0,169). Mas, com a capacidade escolhida (30% das altas elegíveis), a vantagem é
+pequena e incerta (+1,3 pp, IC 95% de −0,8 a +3,3; na validação, +2,6 pp). A meta por 1 000 altas é a mesma
+comparação que o recall, noutra escala, por isso tem a mesma incerteza. O risco é fiável em todas as altas; nas
+elegíveis, o decil de maior risco sobrestima 2,25 pp.
+
+Os 52,4% da tabela contam exatamente 30% das altas elegíveis. O corte gravado (`threshold_k30`, fixado nas
+previsões out-of-fold) põe na lista 31,0% das altas elegíveis do teste: aí entram 656 das 1 230 readmissões
+(53,3%), com precisão de 16,2%. Nada foi afinado no teste.
 
 ## Equidade
 

@@ -49,8 +49,10 @@ atinge PR-AUC 0,234 ± 0,008 na validação cruzada (ordem ao acaso 0,113; regre
 risco bem calibrado (previsto e observado a menos de 1 pp em todos os decis). Com follow-up aos 30% de altas
 elegíveis com maior risco (D26), encontra 52,2% das readmissões, contra 49,6% com a regra simples de ordenar
 por internamentos anteriores; até 30%, cada follow-up a mais encontra mais readmissões do que ao acaso. No teste,
-avaliado uma única vez, o modelo confirma a ordenação (PR-AUC 0,227 contra 0,169 da regra) e encontra 52,4% das
-readmissões a 30%, contra 51,1% da regra: uma vantagem pequena (+1,3 pp) e incerta (IC 95% de −0,8 a +3,3 pp). Um modelo pré-treinado do
+avaliado uma única vez, o modelo ordena claramente melhor do que a regra (PR-AUC 0,227 contra 0,169). Mas, com a
+capacidade escolhida (30% das altas elegíveis), a vantagem é pequena e incerta: encontra 52,4% das readmissões,
+contra 51,1% da regra (+1,3 pp, IC 95% de −0,8 a +3,3). O risco continua fiável em todas as altas; nas
+elegíveis, o decil de maior risco sobrestima 2,25 pp. Um modelo pré-treinado do
 Hugging Face (Kumo Tabular) empatou com o nosso, com custos maiores. O modelo prioriza, não prova que o
 follow-up evita readmissões.
 
