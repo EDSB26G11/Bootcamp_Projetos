@@ -142,13 +142,7 @@ def fig_destinos(tr: pd.DataFrame, k: float = CAPACITY):
     d = tr.loc[top]
     name = d["discharge_disposition_id_desc"].map(DEST)
     name = name.where(name.notna(), np.where(d["eligible"], "Outros, ficam na lista", "Outros, saem da lista"))
-    share = name.value_counts(normalize=True)
-    share = pd.concat(
-        [
-            share.drop(["Outros, ficam na lista", "Outros, saem da lista"]).sort_values(ascending=False),
-            share[["Outros, ficam na lista", "Outros, saem da lista"]],
-        ]
-    )
+    share = name.value_counts(normalize=True).sort_values(ascending=False)
     out_list = 1 - d["eligible"].mean()
     rest = float(share[["Outros, ficam na lista", "Outros, saem da lista"]].sum())
     stays = {"Casa (sem apoio)", "Outros, ficam na lista"}
