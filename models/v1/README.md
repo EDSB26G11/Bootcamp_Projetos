@@ -120,12 +120,13 @@ por grupo ([monitoring.md](monitoring.md)).
 - **Pressupostos de disponibilidade na alta** (P14–P16): diagnósticos, análises e medicação são tratados como
   conhecidos no momento da alta.
 - **Dados antigos e sem datas:** não há validação no tempo; a capacidade é uma % das altas, não “por dia”.
-- **Sinal fraco:** a vantagem sobre a regra simples é de cerca de 2,6 pp de recall a 20% e a 30% e pequena a
-  10%. A 30%, cerca de 1 readmissão em cada 6 follow-ups.
+- **Sinal fraco:** a vantagem sobre a regra simples é pequena. Na validação, +2,6 pp de recall a 20% e a 30% e
+  +1,1 pp a 10%; no teste, +1,7 pp a 20%, +1,3 pp a 30% (IC 95% de −0,8 a +3,3) e +0,5 pp a 10%. A 30%, cerca
+  de 1 readmissão em cada 6 follow-ups.
 - **Sobreajuste:** PR-AUC 0,379 no treino contra 0,234 na validação. Modelos mais regularizados validaram
   pior (D27), por isso esta diferença não esconde desempenho perdido.
 
 ## Reprodutibilidade
 
 Python 3.13.13, scikit-learn 1.9.1, skops 0.16.0 (as mesmas versões em `requirements.txt`); seed 42.
-Treino e gravação: `notebooks/06_deployment.ipynb`. Decisões D1–D23 em `docs/decisions.md`.
+Treino e gravação: `notebooks/06_deployment.ipynb`. Decisões D1–D29 em `docs/decisions.md`.
