@@ -123,7 +123,7 @@ dates; human review of every contact; calibration valid only for this population
   `docs/model_card.md`), **tracked in Git** (3 MB, no patient data). Model card has OOF results; the "Avaliação no
   teste" section is empty until T3.6.
 - Deployment (14 Nov): `.github/workflows/ci.yml` — job `test` (rebuilds processed data from `data/raw/`, runs
-  pytest, 76 tests) on every push/PR; job `deploy` on push to `main` if tests pass, via `scripts/deploy_space.py`
+  pytest, 85 tests, then the D20 quality gate `scripts/check_quality.py`) on every push/PR; job `deploy` on push to `main` if both pass, via `scripts/deploy_space.py`
   with secret `TAFS`. Space: `SandraLurdes/Bootcampprojectodiabetes` (public, ZeroGPU hardware; a dummy
   `@spaces.GPU` function lets it boot, the model runs on CPU).
 
@@ -197,7 +197,7 @@ baseline + `number_inpatient` rule compared at the same capacity (W1, W6) · PR-
 threshold set by capacity, not 0.5 (W6) · experiment log with train/validation rows (W6) · Kumo adoption decided by
 evidence with a decision record, pinned commit and costs (W5, mirrors Lab W5_1) · skops with reviewed untrusted
 types (W5) · 3-level success criteria and stated limits (W1) · IBCS pages with message titles (W8) ·
-`.env` ignored, pinned `requirements.txt`, 76 tests run by CI on every push · Space deployed automatically from
+`.env` ignored, pinned `requirements.txt`, 85 tests and a D20 quality gate run by CI on every push · Space deployed automatically from
 `main` (W9–W10).
 
 ---
