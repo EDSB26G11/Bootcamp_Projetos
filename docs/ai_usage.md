@@ -1,12 +1,14 @@
 # Uso de IA no projeto
 
 A W1 e a W3 pedem que se diga como foi usada a IA e como se garantiu um uso responsável. Este documento
-resume o que fizemos. O registo detalhado, sessão a sessão, é interno.
+resume o que fizemos. O registo detalhado, sessão a sessão, fica fora do repositório porque são notas de
+trabalho em bruto e repetidas. Este resumo junta o que é relevante, e cada decisão está em
+[decisions.md](decisions.md), com a evidência e a data.
 
 ## Que ferramenta e para quê
 
-Usámos um assistente de programação com IA (Claude Code, da Anthropic, no VS Code) como apoio ao trabalho da
-equipa, sobretudo em tarefas de execução:
+Os quatro membros do grupo usaram ferramentas de IA da Anthropic: o Claude Code (assistente de programação no
+VS Code) e o Claude (chat). Serviram de apoio ao trabalho da equipa, sobretudo em tarefas de execução:
 
 - **Código:** primeiras versões de funções em `src/`, testes em `tests/`, refatorações e correções, a partir
   do que a equipa definia (o que calcular, com que regras e com que dados).
@@ -36,7 +38,9 @@ equipa, sobretudo em tarefas de execução:
 - **Testes automáticos.** O GitHub Actions corre os testes (`pytest`) em cada push; a app só é publicada se
   passarem.
 - **O teste fica fechado.** O conjunto de teste (D13) não foi usado para escolher nada; a IA trabalhou só com o
-  treino e as previsões out-of-fold.
+  treino e as previsões out-of-fold. O script da avaliação no teste (`scripts/evaluate_test_v1.py`) foi escrito
+  e verificado nas previsões out-of-fold antes de abrir o teste, correu uma única vez (28/11) e recusa voltar a
+  correr.
 - **Verificar o que é crítico** (aula W4): afirmações sobre os dados, o enunciado ou as aulas foram
   confirmadas nas fontes (enunciado, slides, o próprio dataset). Quando não foi possível, ficaram assinaladas
   como pressupostos ([decisions.md](decisions.md), P1–P28).
