@@ -4,7 +4,13 @@ modelo NOVA IMS usado no deck e com as regras IBCS da W8.
 
 Cada gráfico sai do código e não de números escritos à mão: lê os dados de
 treino, as previsões out-of-fold do v1 (reports/oof_v1.csv), os relatórios em
-reports/ e o modelo gravado (models/v1). O teste (D13) nunca é lido.
+reports/ e o modelo gravado (models/v1). O teste (D13) não é lido, com duas exceções
+assinaladas: os descritivos dos slides 3 e 4 (todas as altas, sem modelo) e o slide 7,
+que usa o relatório da avaliação única (reports/test_results_v1.json).
+
+Um ficheiro por gráfico do deck: S03, S04, S07, S08 = slides 3, 4, 7 e 8 (desenhados
+no PowerPoint a partir destes PNG e de deck_numbers.json); A9 = anexo A9; os restantes
+são as imagens inseridas no deck tal como saem daqui.
 
 Estilo (igual ao deck):
 - preto = valor medido (AC); cinzento claro = contexto (ao acaso, restantes);
@@ -434,6 +440,16 @@ def fairness_table(tr: pd.DataFrame, k: float = CAPACITY) -> pd.DataFrame:
     return out, float(total["recall"].iloc[0])
 
 
+# Rótulos em português para os valores de `race` da fonte (só na figura; os dados ficam como vêm).
+RACE_PT = {
+    "Caucasian": "Caucasiana",
+    "AfricanAmerican": "Afro-americana",
+    "Hispanic": "Hispânica",
+    "Asian": "Asiática",
+    "Other": "Outra raça",
+}
+
+
 def fig_equidade(tab: pd.DataFrame, total: float):
     """Recall por grupo (AC) e Δ face ao recall no total, em pp (vermelho =
     o grupo fica para trás). Só grupos com ≥ 100 altas elegíveis."""
@@ -449,7 +465,7 @@ def fig_equidade(tab: pd.DataFrame, total: float):
         *AGE_BANDS,
     ]
     t = tab.loc[[g for g in keep if g in tab.index]]
-    labels = [f"{g} ({num(n)})" for g, n in zip(t.index, t["n"])]
+    labels = [f"{RACE_PT.get(g, g)} ({num(n)})" for g, n in zip(t.index, t["n"])]
     rec = t["recall"].to_numpy()
     diff = 100 * (rec - total)
     fig, (ax, axd) = plt.subplots(1, 2, figsize=(9.2, 4.9), gridspec_kw={"width_ratios": [2.3, 1.5], "wspace": 0.06})
@@ -648,6 +664,236 @@ def gains_page(y, scores, number_inpatient, k_cap: int = 30):
     return fig_ganhos(g, k_cap, page=True, n=len(y), pos=int(y.sum())), g
 
 
+# --- Contexto: os dados antes do modelo (slides 3 e 4) ---------------------------------------------
+# Descritivos sobre todas as altas após as exclusões (treino e teste), como a EDA de
+# src/report_figures.py: não usam o modelo nem servem para escolher nada. São a única
+# exceção à regra de não ler o teste, e só leem o destino, os internamentos e o target.
+
+# Grupos do slide 3 (os destinos pequenos juntam-se pelo critério da D21).
+CONTEXT_DEST = {k: v for k, v in DEST.items() if v != "Outra instituição"} | {"Desconhecido": "Desconhecido"}
+CONTEXT_ORDER = [
+    "Casa (sem apoio)",
+    "Lar com enfermagem (SNF)",
+    "Apoio domiciliário",
+    "Desconhecido",
+    "Outros com acompanhamento",
+    "Outro hospital",
+    "Reabilitação",
+    "Outros sem acompanhamento",
+]
+
+
+def load_all() -> pd.DataFrame:
+    """Todas as altas após as exclusões (treino e teste), com a marca de elegível (D21)."""
+    df = read_processed(PROCESSED)
+    df["eligible"] = follow_up_eligible(df).to_numpy()
+    return df
+
+
+def destination_group(df: pd.DataFrame) -> pd.Series:
+    """Destino da alta nos 8 grupos do slide 3 e do anexo A4."""
+    g = df["discharge_disposition_id_desc"].map(CONTEXT_DEST)
+    rest = np.where(df["eligible"], "Outros sem acompanhamento", "Outros com acompanhamento")
+    return g.where(g.notna(), rest)
+
+
+def fig_destinos_contexto(df: pd.DataFrame):
+    """Slide 3: peso de cada destino nas altas e % que volta em < 30 dias.
+    Verde = sem acompanhamento (fica na lista, D21); preto = já sai com cuidados."""
+    grp = destination_group(df)
+    t = pd.DataFrame({"peso": grp.value_counts(normalize=True), "taxa": df.groupby(grp)["target"].mean()})
+    t = t.reindex(CONTEXT_ORDER)
+    elig = df.groupby(grp)["eligible"].first().reindex(CONTEXT_ORDER)
+    colors = [GREEN if e else INK for e in elig]
+    fig, (ax, axr) = plt.subplots(1, 2, figsize=(9.2, 4.2), gridspec_kw={"width_ratios": [1, 1], "wspace": 0.12})
+    _hbars(ax, CONTEXT_ORDER, t["peso"].to_numpy(), colors, [pct(v) for v in t["peso"]], xmax=t["peso"].max() * 1.3)
+    ax.set_title("% das altas", loc="left", fontsize=FONT, fontweight="bold")
+    base = df["target"].mean()
+    _hbars(axr, [""] * len(t), t["taxa"].to_numpy(), colors, [pct(v) for v in t["taxa"]], xmax=t["taxa"].max() * 1.3)
+    axr.set_yticks([])
+    axr.set_title(f"Voltam em < 30 dias (média {pct(base)})", loc="left", fontsize=FONT, fontweight="bold")
+    by_e = df.groupby("eligible").agg(peso=("target", "size"), taxa=("target", "mean"))
+    by_e["peso"] /= len(df)
+    return fig, {
+        "n": len(df),
+        "n_doentes": int(df["patient_nbr"].nunique()),
+        "taxa": float(base),
+        "pct_doentes_mais_de_um": float((df["patient_nbr"].value_counts() > 1).mean()),
+        "grupos": {g: {"peso": float(r.peso), "taxa": float(r.taxa)} for g, r in t.iterrows()},
+        "sem_acompanhamento": {"peso": float(by_e.loc[True, "peso"]), "taxa": float(by_e.loc[True, "taxa"])},
+        "com_acompanhamento": {"peso": float(by_e.loc[False, "peso"]), "taxa": float(by_e.loc[False, "taxa"])},
+    }
+
+
+def fig_internamentos(df: pd.DataFrame):
+    """Slide 4: % que volta em < 30 dias por internamentos no ano anterior (0 a 6+),
+    com a % das altas de cada grupo por baixo; verde = o grupo que mais volta."""
+    g = np.minimum(df["number_inpatient"], 6)
+    rate = df.groupby(g)["target"].mean()
+    share = g.value_counts(normalize=True).sort_index()
+    labels = [str(i) for i in rate.index[:-1]] + ["6+"]
+    fig, ax = plt.subplots(figsize=(7.4, 3.9))
+    x = np.arange(len(rate))
+    bars = ax.bar(x, rate.to_numpy(), color=[INK] * (len(rate) - 1) + [GREEN], width=0.72)
+    for b, v in zip(bars, rate):
+        ax.annotate(
+            pct(v),
+            (b.get_x() + b.get_width() / 2, v),
+            xytext=(0, 4),
+            textcoords="offset points",
+            ha="center",
+            fontsize=FONT - 1,
+            fontweight="bold",
+        )
+    ax.set_xticks(x, [f"{lab}\n{pct(s)}" for lab, s in zip(labels, share)])
+    ax.tick_params(axis="x", length=0)
+    ax.yaxis.set_visible(False)
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_visible(True)
+    ax.set_ylim(0, rate.max() * 1.18)
+    ax.set_title("Voltam em < 30 dias, por internamentos no ano anterior", loc="left", fontsize=FONT, fontweight="bold")
+    return fig, {
+        "taxa": {lab: float(v) for lab, v in zip(labels, rate)},
+        "peso": {lab: float(v) for lab, v in zip(labels, share)},
+    }
+
+
+# --- Resultado no teste (slide 7) ------------------------------------------------------------------
+
+
+def test_per_1000(res: dict, k: float = CAPACITY) -> dict:
+    """Matriz do teste a exatamente k% das elegíveis, por 1 000 altas, a partir de
+    reports/test_results_v1.json (o teste foi avaliado uma vez; aqui não é relido)."""
+    n, pos = res["n_elegiveis"], round(res["taxa_elegiveis"] * res["n_elegiveis"])
+    p = res["pontual"]
+    tp = round(p["recall30_modelo"] * pos)
+    flagged = round(tp / p["precisao30_modelo"])
+    fp, fn = flagged - tp, pos - tp
+    tn = n - tp - fp - fn
+    per = {key: 1000 * v / n for key, v in dict(tp=tp, fp=fp, fn=fn, tn=tn).items()}
+    return {"n": n, "positivos": pos, "tp": tp, "fp": fp, "fn": fn, "tn": tn, "por_1000": per, "k": k}
+
+
+def fig_waffle_teste(m: dict):
+    """Slide 7: 100 quadrados de 10 altas; os 30 de cima são a lista (verde = readmissão
+    encontrada, cinzento = follow-up a quem não volta), os 70 de baixo ficam fora
+    (preto = readmissão que escapa, branco = sem follow-up e sem readmissão)."""
+    per = m["por_1000"]
+    n_list = round(100 * m["k"])
+    tp_sq = round(per["tp"] / 10)
+    fn_sq = round(per["fn"] / 10)  # 4,5 -> 4 (arredondamento ao par), para os 70 fecharem
+    cells = [GREEN] * tp_sq + [CONTEXT] * (n_list - tp_sq) + [INK] * fn_sq + ["white"] * (100 - n_list - fn_sq)
+    fig, ax = plt.subplots(figsize=(4.2, 4.8))
+    for i, c in enumerate(cells):
+        r, col = divmod(i, 10)
+        y = -r - (0.35 if r >= n_list // 10 else 0)
+        ax.add_patch(plt.Rectangle((col, y), 0.82, 0.82, facecolor=c, edgecolor=MID if c == "white" else c, lw=0.6))
+    ax.axhline(-n_list // 10 + 0.82 - 0.1, color=INK, lw=1.5)
+    ax.set_xlim(-0.1, 10)
+    ax.set_ylim(-10.5, 1)
+    ax.axis("off")
+    return fig, {key: round(v) for key, v in per.items()}
+
+
+# --- O que o modelo usa (slide 8) ------------------------------------------------------------------
+
+# Rótulos do slide 8, pela ordem da importância por permutação.
+IMPORTANCE_LABELS = {
+    "number_inpatient": "Internamentos no ano anterior",
+    "discharge_disposition_id_desc": "Destino da alta",
+    "payer_code": "Seguro médico",
+    "medical_specialty": "Especialidade do médico",
+    "n_visits_prior": "Visitas no ano anterior (soma)",
+    "diag_1_group": "Diagnóstico principal",
+    "admission_source_id_desc": "Origem da admissão",
+    "diabetes_complicated": "Diabetes com complicações",
+    "number_emergency": "Idas à urgência",
+    "age_band": "Idade",
+    "number_diagnoses": "Nº de diagnósticos",
+    "admission_type_id_desc": "Tipo de admissão",
+    "diag_2_group": "Diagnóstico secundário",
+    "n_meds": "Nº de antidiabéticos",
+    "insulin": "Insulina",
+    "race": "Raça",
+    "time_in_hospital": "Dias de internamento",
+    "num_medications": "Medicamentos diferentes",
+    "A1Cresult": "HbA1c",
+    "number_outpatient": "Consultas",
+}
+DERIVED_FROM_APP = {"n_visits_prior"}  # internamentos + urgência + consultas (src/app.py, make_record)
+
+
+def fig_importancia_app(imp: pd.DataFrame, top: int = 18):
+    """Slide 8: queda da PR-AUC quando a variável é baralhada (as `top` primeiras e os
+    restantes campos da app). Verde = campo pedido na app; cinzento = calculado a partir
+    da app; preto = valor fixo (o mais frequente no treino)."""
+    from src.app import INPUTS
+
+    s = imp["importance"]
+    rank = {f: i + 1 for i, f in enumerate(s.index)}
+    rest = sorted((f for f in INPUTS if rank[f] > top), key=rank.get)
+    feats = list(s.index[:top]) + rest
+    colors = [GREEN if f in INPUTS else CONTEXT if f in DERIVED_FROM_APP else INK for f in feats]
+    labels = [IMPORTANCE_LABELS.get(f, f) + (f" ({rank[f]}.ª)" if f in rest else "") for f in feats]
+    fig, ax = plt.subplots(figsize=(7.2, 5.6))
+    _hbars(ax, labels, s[feats].to_numpy(), colors, [num(v, 3) for v in s[feats]], height=0.7)
+    for lab, f in zip(ax.get_yticklabels(), feats):
+        lab.set_fontweight("bold" if f in INPUTS or f in DERIVED_FROM_APP else "normal")
+    total = s.sum()
+    in_app = s[INPUTS].sum()
+    top12 = list(s.index[:12])
+    return fig, {
+        "pct_campos_app": float(in_app / total),
+        "pct_campos_app_com_derivadas": float((in_app + s[list(DERIVED_FROM_APP)].sum()) / total),
+        "pct_dois_primeiros": float(s.iloc[:2].sum() / total),
+        "top12_na_app": int(sum(f in INPUTS for f in top12)),
+        "top12_calculadas": int(sum(f in DERIVED_FROM_APP for f in top12)),
+        "posicao": {f: rank[f] for f in rest},
+    }
+
+
+# --- Posição na lista e risco (anexo A9) -----------------------------------------------------------
+
+
+def fig_risco_posicao(tr: pd.DataFrame, threshold: float, k: float = CAPACITY, steps: int = 100):
+    """A9: risco da alta em cada posição da lista (1%, 2%, …, 100% das altas elegíveis,
+    do maior para o menor risco; previsões out-of-fold), com o corte da capacidade marcado.
+    A série vai para deck_numbers.json e é a do gráfico nativo do anexo."""
+    s = np.sort(tr.loc[tr["eligible"], "oof"].to_numpy())[::-1]
+    x = np.arange(1, steps + 1) * 100 / steps
+    at = lambda p: float(s[int(np.ceil(p / 100 * len(s))) - 1])  # risco da alta na posição p%
+    curve = np.array([at(p) for p in x])
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    ax.plot(x, 100 * curve, color=GREEN, lw=2.6)
+    xk, yk = 100 * k, 100 * threshold
+    ax.plot([xk, xk], [0, yk], color=INK, lw=1, ls="--")
+    ax.plot([0, xk], [yk, yk], color=INK, lw=1, ls="--")
+    ax.plot(xk, yk, "o", color=INK, ms=6)
+    ax.annotate(
+        f"{num(xk, 0)}% da lista → risco\n{pct(threshold)}",
+        (xk, yk),
+        xytext=(0, 12),
+        textcoords="offset points",
+        ha="center",
+        fontsize=FONT - 3,
+        fontweight="bold",
+    )
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 40)
+    ax.set_xticks(range(0, 101, 10), [f"{v}%" for v in range(0, 101, 10)])
+    ax.set_yticks(range(0, 41, 10), [f"{v}%" for v in range(0, 41, 10)])
+    ax.tick_params(length=0, labelsize=FONT - 3, colors=MID)
+    ax.spines["bottom"].set_visible(True)
+    ax.set_xlabel("Posição na lista: % de altas elegíveis, do maior para o menor risco", fontsize=FONT - 3, color=MID)
+    ax.set_ylabel("Risco de voltar em < 30 dias", fontsize=FONT - 3, color=MID)
+    return fig, {
+        "primeira": float(s[0]),
+        **{f"{p}%": at(p) for p in (10, 20, 30, 50)},
+        "corte_gravado": float(threshold),
+        "serie": {f"{p:g}": float(v) for p, v in zip(x, curve)},
+    }
+
+
 # --- Números da demo -----------------------------------------------------------------------------
 
 
@@ -721,6 +967,27 @@ def main():
         fig.savefig(OUT / f"{name}.png", transparent=False, facecolor="white")
         plt.close(fig)
 
+    # Slides 3 e 4: contexto, sobre todas as altas (descritivo, sem modelo).
+    allx = load_all()
+    fig, numbers["contexto_destinos"] = fig_destinos_contexto(allx)
+    save(fig, "S03_destinos_contexto")
+    fig, numbers["contexto_internamentos"] = fig_internamentos(allx)
+    save(fig, "S04_internamentos")
+    del allx
+    # Slide 7: resultado no teste, a partir do relatório da avaliação única.
+    numbers["teste_por_1000"] = test_per_1000(
+        json.loads(Path("reports/test_results_v1.json").read_text(encoding="utf-8"))
+    )
+    fig, _ = fig_waffle_teste(numbers["teste_por_1000"])
+    save(fig, "S07_teste_1000_altas")
+    # Slide 8: importância com os campos da app.
+    fig, numbers["importancia_app"] = fig_importancia_app(
+        pd.read_csv("reports/permutation_importance_v1.csv", index_col=0)
+    )
+    save(fig, "S08_importancia_campos_app")
+    # Anexo A9: posição na lista e risco, com o corte gravado no modelo.
+    fig, numbers["risco_posicao"] = fig_risco_posicao(tr, load_model(MODEL_DIR)[f"threshold_k{round(CAPACITY * 100)}"])
+    save(fig, "A9_risco_posicao")
     fig, numbers["destinos"] = fig_destinos(tr)
     save(fig, "01_destinos_sem_D21")
     fig, numbers["fuga"] = fig_fuga(tr)
