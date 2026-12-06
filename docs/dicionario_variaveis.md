@@ -31,7 +31,7 @@ variável e deve ser atualizada sempre que uma decisão muda.
 
 | Variável | Significado | Tipo | Excluída | Ajuste | Base p/ outras | Detalhe |
 |---|---|---|---|---|---|---|
-| `race` | Raça (Caucasian, AfricanAmerican, Hispanic, Asian, Other) | Categórica | N | Y | N | Harmonizada por doente (D3, implementado). 2,2% missing (`?`): tratar como categoria. **Entra no modelo (D15)** |
+| `race` | Etnia (Caucasian, AfricanAmerican, Hispanic, Asian, Other) | Categórica | N | Y | N | Harmonizada por doente (D3, implementado). 2,2% missing (`?`): tratar como categoria. **Entra no modelo (D15)** |
 | `gender` | Género (Female, Male, Unknown/Invalid) | Categórica | N | Y | N | 3 casos Unknown/Invalid excluídos da população (D7, implementado). **Entra no modelo (D15)** |
 | `age` | Idade em bandas de 10 anos (`[0-10)` … `[90-100)`) | Ordinal (texto) | Y | Y | Y | Lida como texto (implementado); converter em ordinal. **Fora do modelo (D15):** substituído por age_band |
 | `weight` | Peso em bandas de libras | Ordinal (texto) | Y | Y | N | 96,9% missing, sem sinal: descartar. **Fora do modelo (D15):** 96,9% missing, sem sinal |

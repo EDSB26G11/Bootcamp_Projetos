@@ -55,6 +55,8 @@ def icd3(s: pd.Series) -> pd.Series:
 
 
 def features(df: pd.DataFrame) -> pd.DataFrame:
+    """Features candidatas da D28, calculadas linha a linha (D12): os 15 indicadores e o índice
+    de Charlson (adaptação de Deyo, só com diag_1–3) e o cruzamento HbA1c medida × medicação alterada."""
     codes = pd.concat([icd3(df[c]) for c in ("diag_1", "diag_2", "diag_3")], axis=1)
     out = pd.DataFrame(index=df.index)
     score = np.zeros(len(df))

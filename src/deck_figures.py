@@ -21,25 +21,27 @@ Estilo (igual ao deck):
 
 Correr a partir da raiz do repositório (escreve em reports/figures/deck/):
     python -m src.deck_figures
+
+Nos notebooks, cada gráfico aparece a seguir ao resultado de onde vem: importam a função
+daqui e desenham-na dentro de `with deck_style():` (o estilo do deck só vale nesse bloco).
 """
 
 import json
+from contextlib import contextmanager
 from pathlib import Path
 
 import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-mpl.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-
-from src.data.population import follow_up_eligible  # noqa: E402
-from src.features.build import model_frame  # noqa: E402
-from src.models.evaluate import calibration_table, metrics_by_group  # noqa: E402
-from src.models.threshold import rank_baseline_at_k  # noqa: E402
-from src.models.train import MODEL_DIR, load_model  # noqa: E402
-from src.pipeline import PROCESSED, SPLITS, read_processed  # noqa: E402
-from src.viz import BAND, BLUE, CONTEXT, FONT, GREEN, GREEN_TEXT, INK, MID, RED, num, pct, report_page  # noqa: E402
+from src.data.population import follow_up_eligible
+from src.features.build import model_frame
+from src.models.evaluate import calibration_table, metrics_by_group
+from src.models.threshold import rank_baseline_at_k
+from src.models.train import MODEL_DIR, load_model
+from src.pipeline import PROCESSED, SPLITS, read_processed
+from src.viz import BAND, BLUE, CONTEXT, FONT, GREEN, GREEN_TEXT, INK, MID, RED, num, pct, report_page
 
 OUT = Path("reports/figures/deck")
 NUMBERS = Path("reports/deck_numbers.json")
@@ -100,6 +102,14 @@ def set_deck_style():
             "hatch.linewidth": 0.8,
         }
     )
+
+
+@contextmanager
+def deck_style():
+    """Estilo do deck só dentro do bloco `with` (nos notebooks não muda os outros gráficos)."""
+    with mpl.rc_context():
+        set_deck_style()
+        yield
 
 
 def load_train() -> pd.DataFrame:
@@ -423,15 +433,15 @@ def fig_calibracao(cal: pd.DataFrame):
 
 
 def fairness_table(tr: pd.DataFrame, k: float = CAPACITY) -> pd.DataFrame:
-    """Recall e altas sinalizadas por sexo, raça e idade, com o top k% das
+    """Recall e altas sinalizadas por sexo, etnia e idade, com o top k% das
     elegíveis calculado uma só vez para todas (a equipa é só uma)."""
     e = tr[tr["eligible"]].reset_index(drop=True)
     sex = e["gender"].map({"Female": "Mulheres", "Male": "Homens"})
-    race = e["race"].fillna("Raça em falta").replace({"?": "Raça em falta"})
+    race = e["race"].fillna("Etnia em falta").replace({"?": "Etnia em falta"})
     lo = e["age"].str.extract(r"\[(\d+)", expand=False).astype(int)
     age = pd.cut(lo, [-1, 39, 59, 79, 200], labels=AGE_BANDS).astype(str)
     rows = []
-    for dim, g in [("Sexo", sex), ("Raça", race), ("Idade", age)]:
+    for dim, g in [("Sexo", sex), ("Etnia", race), ("Idade", age)]:
         t = metrics_by_group(e["target"], e["oof"], g, k=k)
         t["dimensao"] = dim
         rows.append(t)
@@ -446,7 +456,7 @@ RACE_PT = {
     "AfricanAmerican": "Afro-americana",
     "Hispanic": "Hispânica",
     "Asian": "Asiática",
-    "Other": "Outra raça",
+    "Other": "Outra etnia",
 }
 
 
@@ -461,7 +471,7 @@ def fig_equidade(tab: pd.DataFrame, total: float):
         "Hispanic",
         "Asian",
         "Other",
-        "Raça em falta",
+        "Etnia em falta",
         *AGE_BANDS,
     ]
     t = tab.loc[[g for g in keep if g in tab.index]]
@@ -491,7 +501,7 @@ def fig_equidade(tab: pd.DataFrame, total: float):
             fontsize=FONT - 1,
         )
     axd.set_title("Δ face ao total (pp)", loc="left", fontsize=FONT - 1, color=MID)
-    for sep in (1.5, 7.5):  # separa sexo, raça e idade
+    for sep in (1.5, 7.5):  # separa sexo, etnia e idade
         for a in (ax, axd):
             a.axhline(sep, color=CONTEXT, lw=1)
     return fig
@@ -637,9 +647,9 @@ def fig_ganhos(
             f"Com follow-up a {k_cap}% das altas, o modelo encontra {num(m, 0)}% das readmissões (regra "
             f"simples: {num(r, 0)}%; acaso: {k_cap}%); "
             + (
-                f"{cut}% é o limite: depois, cada follow-up extra rende menos do que ao acaso"
+                f"{cut}% é o limite: depois, cada follow-up extra encontra menos do que ao acaso"
                 if cut == k_cap
-                else f"depois dos {cut}%, cada follow-up extra rende menos do que ao acaso"
+                else f"depois dos {cut}%, cada follow-up extra encontra menos do que ao acaso"
             ),
             f"Rede hospitalar, altas de treino elegíveis para follow-up (n = {num(n)}; {num(pos)} readmissões; D21)",
             "Readmissões < 30 dias encontradas",
@@ -814,7 +824,7 @@ IMPORTANCE_LABELS = {
     "diag_2_group": "Diagnóstico secundário",
     "n_meds": "Nº de antidiabéticos",
     "insulin": "Insulina",
-    "race": "Raça",
+    "race": "Etnia",
     "time_in_hospital": "Dias de internamento",
     "num_medications": "Medicamentos diferentes",
     "A1Cresult": "HbA1c",
@@ -1037,4 +1047,5 @@ def main():
 
 
 if __name__ == "__main__":
+    mpl.use("Agg")  # só grava ficheiros; nos notebooks fica o backend do Jupyter
     main()

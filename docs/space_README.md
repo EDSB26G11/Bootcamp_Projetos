@@ -15,7 +15,7 @@ short_description: Risco de readmissão a 30 dias, para priorizar o follow-up
 # Prioridade de follow-up após a alta hospitalar (diabetes)
 
 Projeto do grupo **EDSB26_G11** para o Enterprise Data Science Bootcamp 2026-27, NOVA IMS.
-Ana Carapinha (20250306), Filipa Filipe (a indicar), Sandra Figueiredo (20251705), Tiago Marques (20251844).
+Ana Carapinha (20250306), Filipa Filipe (20250313), Sandra Figueiredo (20251705), Tiago Marques (20251844).
 
 A app estima, no momento da alta, o risco de um doente com diabetes ser readmitido em menos de 30 dias,
 e diz onde essa alta fica face às outras e se entra na lista de follow-up com capacidade de 30%

@@ -1,6 +1,6 @@
 # EDA: resumo
 
-Resumo dos achados de `notebooks/01_eda.ipynb`. A EDA só quantifica; as decisões estão em `docs/decisions.md` (coluna "Decisão" abaixo).
+Resumo dos achados de `notebooks/01_eda.ipynb`, calculados sobre os dados brutos (101 766 encontros, antes das exclusões D1, D2 e D7). Por isso alguns números diferem ligeiramente dos do deck e do Projeto_Final, que usam a população final (ex.: 8,4% → 39,8% aqui, 8,6% → 40,4% no deck). A EDA só quantifica; as decisões estão em `docs/decisions.md` (coluna "Decisão" abaixo).
 
 ## Números-base
 
@@ -38,4 +38,4 @@ Decididas em D15: saem `weight`, `examide`, `citoglipton`, os 13 medicamentos qu
 
 ## Figuras
 
-`docs/figures/`: `01_target.png`, `02_missing.png`, `03_encontros_por_doente.png`, `04_taxa_idade_raca.png`, `05_taxa_number_inpatient.png`.
+`docs/figures/`: `01_target.png`, `02_missing.png`, `03_encontros_por_doente.png`, `04_taxa_idade_etnia.png`, `05_taxa_number_inpatient.png`.

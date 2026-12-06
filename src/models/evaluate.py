@@ -117,7 +117,7 @@ def oof_permutation_importance(model, data: ModelData, n_repeats: int = 5) -> pd
 
 
 def metrics_by_group(y, scores, groups, k: float = 0.10, min_n: int = 100) -> pd.DataFrame:
-    """Métricas por grupo (idade, raça, sexo) para a fairness.
+    """Métricas por grupo (idade, etnia, sexo) para a fairness.
 
     O top k% é calculado na população toda (a equipa de follow-up é só uma),
     e depois vê-se, em cada grupo, a taxa de sinalizados e o recall.

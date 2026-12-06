@@ -68,7 +68,7 @@ para `models/v1/README.md`.
   0,083 contra 0,086 de prever sempre a taxa base. Não foi preciso recalibrar.
 - **Cortes por capacidade** (sobre as previsões out-of-fold das altas elegíveis, no `config.json`): risco ≥
   0,103 para os 30% de maior risco (D26); 0,125 para os 20% e 0,169 para os 10% (sensibilidade).
-- **Até 30%, cada follow-up a mais encontra mais readmissões do que ao acaso;** a partir daí rende menos
+- **Até 30%, cada follow-up a mais encontra mais readmissões do que ao acaso;** a partir daí encontra menos
   (curva de ganhos, `reports/figures/gains_curve_v1.png`).
 - **Variáveis que mais pesam** (importância por permutação, perda de PR-AUC): internamentos no ano anterior
   (−0,052) e destino da alta (−0,050); muito atrás, pagador, especialidade e visitas anteriores.
@@ -104,12 +104,12 @@ previsões out-of-fold) põe na lista 31,0% das altas elegíveis do teste: aí e
 Com 30% de capacidade (D26), nas previsões out-of-fold das altas elegíveis (recall no total: 52,2%):
 
 - **Sexo:** equilibrado (com follow-up 29,6% das mulheres e 30,5% dos homens; recall 52,4% e 52,0%).
-- **Raça em falta:** só 12,0% destas altas entram na lista (recall 24,4%, contra 46–55% nos outros grupos).
+- **Etnia em falta:** só 12,0% destas altas entram na lista (recall 24,4%, contra 46–55% nos outros grupos).
 - **90–99 anos:** recall 45,6%, 7 pp abaixo do total, apesar da taxa de readmissão mais alta (12,5%).
 - Grupos com menos de 100 altas não se reportam.
 
 Quem revê a lista deve conhecer estas diferenças; a monitorização segue a % de altas com follow-up e o recall
-por grupo ([monitoring.md](monitoring.md)).
+por grupo (`docs/monitoring.md` no repositório).
 
 ## Limites
 

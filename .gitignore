@@ -50,3 +50,6 @@ reports/oof_*.csv
 
 # Avaliação interna do projeto (não entregar)
 docs/avaliacao_interna.md
+
+# Contexto local do assistente (não faz parte da entrega)
+EDSB_CONTEXT.md

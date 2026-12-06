@@ -4,7 +4,8 @@
 > **Enterprise Data Science Bootcamp (EDSB), NOVA IMS, 2026-27** — *Diabetes: Hospital Readmission*, group **G11**.
 > Reference it from `CLAUDE.md` with `@EDSB_CONTEXT.md`.
 >
-> **State as of 18 Nov 2026** (W11), branch `main` (last commit 14 Nov; all feature branches merged via PR #1–#7).
+> **State as of 6 Dec 2026** (W12, delivery day), branch `main` (last commit 5 Dec; all branches merged via PR #1–#8).
+> §4.4 was last fully reviewed on 28–29 Nov; the delivery rows were updated on 6 Dec.
 > **Source of truth for decisions is `docs/decisions.md`** — if it disagrees with this file, `decisions.md` wins
 > and this file must be updated.
 >
@@ -133,9 +134,9 @@ dates; human review of every contact; calibration valid only for this population
 | Capacity | **closed: 30% (D26, aceite 28/11)**; 10% and 20% as sensitivity. `threshold_k30` = 0.1026 in `config.json`; app, report, deck v7 and model card at 30% |
 | Targets of D20 | **closed: aceite 28/11** (30%) |
 | Final test evaluation T3.6 (once) | **done 28/11** (`scripts/evaluate_test_v1.py`, `reports/test_results_v1.json`): 5 of 6 D20 targets met; calibration on eligible fails by 0.25 pp (top decile). Recall@30% 52.4% vs rule 51.1% (+1.3 pp, CI −0.8 to +3.3); PR-AUC 0.227 vs 0.169. Numbers in model card, problem_framing, Projeto_Final, README, deck v8 |
-| Deck (v8 in Teams, 26 slides, 30%, test numbers) | placeholders: date on cover, pilot length `[N]`, decision date `[data]`, D7 `[rever]` (A12); final PDF into the ZIP |
-| Code freeze `v1.0` tag + Moodle ZIP (`EDSB26_G11.csv` complete) | no tag yet. **Deadline: Fri 4 Dec 2026, 22:00** (Moodle, Week 12, "Project delivery folder"; checked 29/11) |
-| Commit the working tree | figures restyle (src/viz.py, src/report_figures.py), roadmap clean-up, 30% (D26), monitoring, ai_usage, jupytext |
+| Deck (final: v18, 25 slides + cover, 30%, test numbers) | placeholders filled; `ENTREGA_06.12.2026/EDSB26_G11_Apresentacao_final_v18.pptx` and PDF `EDSB26_G11_Apresentacao_final_06.12.2026.pdf` (6 Dec) into the ZIP |
+| Code freeze `v1.0` tag + Moodle ZIP (`EDSB26_G11.csv` complete) | tag created by the team after the last commit. **Deadline: Sun 6 Dec 2026, 22:00** (extended; first date was Fri 4 Dec) |
+| Commit the working tree | **done** (29/11–5/12) |
 | `docs/monitoring.md` (T4.5) | **done** (28/11): proposal with reference values from the OOF |
 | Test the Space with test-set cases and invalid inputs; demo script + plan B video | to do |
 | W3 repo rules | done: `docs/ai_usage.md`; docstrings on every public function/class (28/11). Notebooks stay `.ipynb` only (team decision 28/11: W1 allows `.py` or `.ipynb`; no jupytext duplicates). `requirements-installed.txt` done (pip freeze, 28/11; the five requirements files are explained in the README) |
@@ -146,25 +147,25 @@ dates; human review of every contact; calibration valid only for this population
 
 ---
 
-## 5. Conflicts and gaps vs the classes (review 11 Nov, status rechecked 18 Nov)
+## 5. Conflicts and gaps vs the classes (review 11 Nov, status rechecked 18 Nov and 6 Dec)
 
 Severity: **High** = visible to graders against an explicit course rule · **Medium** = explicit suggestion not
 followed, defensible with a sentence · **Low** = deviation from teaching-repo convention.
 *Evidence = what was found in the repo on 11 Nov; **Status 18 Nov** says what changed since.*
 
-| # | Status 18 Nov |
+| # | Status (18 Nov; C1, C2, C8, C11 updated 6 Dec) |
 |---|---|
-| C1 | **Open** — 9 `.ipynb` still tracked with outputs |
-| C2 | **Open** — still git-ignored; no `docs/ai_usage.md` |
+| C1 | **Kept by team decision (28/11)** — notebooks stay `.ipynb` with outputs (W1 allows `.py` or `.ipynb`) |
+| C2 | **Closed (28/11)** — `docs/ai_usage.md` committed; the raw session notes stay git-ignored |
 | C3 | **Resolved** — 20250313 in `EDSB26_G11.csv` and README |
 | C4 | **Partly** — PR #1–#7 merged into `main`; 42 of 55 commits still from one account |
 | C5 | **Resolved** — `Projeto_Final` has 4 confusion matrices (train + validation, 10% and 20%) |
 | C6 | **Resolved** — accuracy/F1 shown as reference next to the matrices; "why not accuracy/F1" written in section I |
 | C7 | **Resolved** — `docs/model_card.md` written, `models/v1/README.md` tracked and deployed (test section pending T3.6) |
-| C8 | **Open** — still 27 public functions/classes without docstring (same list) |
+| C8 | **Closed (6/12)** — docstring on every public function/class in `src/`, `scripts/` and `app.py` |
 | C9 | **Closed (28/11)** — `requirements-installed.txt` committed, with a header and a README table |
 | C10 | Unchanged — also needed now by CI, which rebuilds processed data from `data/raw/` |
-| C11 | **Open, optional** — tuning not done |
+| C11 | **Closed (D27, 28/11)** — tuning measured on the patient folds; no variant beats v1 |
 
 ### 5.1 Conflicts with class rules
 
@@ -216,6 +217,6 @@ types (W5) · 3-level success criteria and stated limits (W1) · IBCS pages with
 ---
 
 ## 7. To confirm with lecturers / Moodle
-- Presentation slots (W13–14). The ZIP deadline is confirmed on Moodle: Fri 4 Dec 2026, 22:00.
+- Presentation slots (W13–14). The ZIP deadline was extended to Sun 6 Dec 2026, 22:00 (first date: Fri 4 Dec).
 - That leaving out the W11 LLM/agent component (D25) is acceptable, i.e. that it isn't mandatory for the project.
 - The demo will run on the Space; plan B is a local run (W5 said local is an acceptable fallback).

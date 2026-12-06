@@ -144,7 +144,7 @@ def eda_figures(df: pd.DataFrame):
         DOCS_FIG / "03_encontros_por_doente.png",
     )
 
-    # 04 · Taxa por idade e por raça, com IC 95%
+    # 04 · Taxa por idade e por etnia, com IC 95%
     age_order = sorted(df["age"].dropna().unique(), key=lambda s: int(s.strip("[").split("-")[0]))
     ga = rate_by(df, "age", age_order)
     ga.index = [f"{a.strip('[)').split('-')[0]}–{int(a.strip('[)').split('-')[1]) - 1} anos" for a in ga.index]
@@ -153,13 +153,13 @@ def eda_figures(df: pd.DataFrame):
         bars_page(
             None,
             f"A taxa de readmissão varia mais com a idade ({pct(ga['rate'].min())} a "
-            f"{pct(ga['rate'].max())}) do que com a raça ({pct(gr['rate'].min())} a "
+            f"{pct(ga['rate'].max())}) do que com a etnia ({pct(gr['rate'].min())} a "
             f"{pct(gr['rate'].max())}); os grupos pequenos têm IC largos",
             eda_who,
             "Taxa de readmissão < 30 dias",
-            "em %, com IC 95% (Wilson), por idade e por raça",
+            "em %, com IC 95% (Wilson), por idade e por etnia",
             eda_when,
-            SOURCE + f"Linha tracejada: taxa global ({pct(base)}). Raça como vem na fonte. "
+            SOURCE + f"Linha tracejada: taxa global ({pct(base)}). Etnia como vem na fonte. "
             "Os IC tratam os encontros como independentes, o que não é verdade para doentes "
             "recorrentes (P22): são algo estreitos demais.",
             ref=base,
@@ -167,10 +167,10 @@ def eda_figures(df: pd.DataFrame):
             figsize=(12, 6.8),
             panels=[
                 (ga["rate"], "Por idade", (ga["lo"], ga["hi"]), ga["n"]),
-                (gr["rate"], "Por raça", (gr["lo"], gr["hi"]), gr["n"]),
+                (gr["rate"], "Por etnia", (gr["lo"], gr["hi"]), gr["n"]),
             ],
         ),
-        DOCS_FIG / "04_taxa_idade_raca.png",
+        DOCS_FIG / "04_taxa_idade_etnia.png",
     )
 
     # 05 · Taxa por internamentos no ano anterior, com IC 95%

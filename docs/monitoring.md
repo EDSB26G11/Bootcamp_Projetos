@@ -16,7 +16,7 @@ altas com follow-up e risco a menos de 1 pp do observado em todas as altas (deta
 - **O corte de 30% foi fixado nas previsões do treino** (`threshold_k30` = 0,1026 no `config.json`). Se a
   distribuição do risco mudar, o mesmo corte passa a pôr mais ou menos de 30% das altas na lista, e a equipa
   de follow-up deixa de ter a carga que planeou.
-- **Há grupos que ficam para trás** (altas sem raça registada: recall de 24% contra 52% no total). Isto tem
+- **Há grupos que ficam para trás** (altas sem etnia registada: recall de 24% contra 52% no total). Isto tem
   de ser seguido, não só reportado uma vez.
 
 ## O que medir
@@ -29,7 +29,7 @@ altas com follow-up e risco a menos de 1 pp do observado em todas as altas (deta
 | % de altas com ≥ 1 internamento no ano anterior (a variável que mais pesa) | 30,1% | mudança de mais de 5 pp |
 | % de altas com ≥ 1 ida à urgência no ano anterior | 10,2% | mudança de mais de 5 pp |
 | % de altas com HbA1c medida | 17,9% | mudança de mais de 5 pp |
-| % de altas com raça em falta | 2,3% | subida: o grupo com pior recall cresce |
+| % de altas com etnia em falta | 2,3% | subida: o grupo com pior recall cresce |
 | % de altas com 70 ou mais anos | 34,9% | mudança de mais de 5 pp |
 | Valores novos nas categóricas (destino, origem, especialidade, pagador) | nenhum | qualquer valor novo: o modelo trata-o como "infrequente" (D16) e convém rever |
 
@@ -42,7 +42,7 @@ valor estatístico.
 |---|---|---|
 | % de altas elegíveis com follow-up pelo corte gravado | 30,0% | fora de 30% ± 1 pp (o critério operacional da D20) |
 | Risco médio previsto nas altas elegíveis | 9,6% | mudança de mais de 1 pp |
-| % de altas com follow-up por grupo (sexo, raça, idade) | por grupo em `reports/deck_numbers.json` | um grupo a afastar-se do seu valor de referência |
+| % de altas com follow-up por grupo (sexo, etnia, idade) | por grupo em `reports/deck_numbers.json` | um grupo a afastar-se do seu valor de referência |
 
 ### 3. Resultado (todos os meses; só 30 dias depois da alta se sabe se houve readmissão)
 
@@ -52,7 +52,7 @@ valor estatístico.
 | Calibração: risco previsto contra observado, por decil | diferença < 1 pp em todos os decis | algum decil com diferença ≥ 2 pp (meta da D20) |
 | Recall nos 30% de maior risco | 52,2% | abaixo do recall da regra simples (internamentos anteriores) no mesmo mês |
 | Precisão nos 30% de maior risco | 16,6% (cerca de 1 em cada 6 follow-ups) | descida continuada durante 3 meses |
-| Recall por grupo (sexo, raça, idade) | por grupo em `reports/deck_numbers.json` | um grupo com recall mais de 10 pp abaixo do total |
+| Recall por grupo (sexo, etnia, idade) | por grupo em `reports/deck_numbers.json` | um grupo com recall mais de 10 pp abaixo do total |
 
 Atenção: as readmissões noutros hospitais não aparecem nos dados (D6). O recall medido é um mínimo.
 
